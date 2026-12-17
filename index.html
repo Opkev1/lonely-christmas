@@ -156,6 +156,7 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
 {
 const CONFIG={
   musicUrl:'song.mp3',
+  testPhone:true,
   muffleRoom:true,
   voiceText:'多想要向过去告别，当季节不停更迭，oh, 却永远少一点坚决，在这寂寞的季节。',
   dialogue:[
@@ -704,6 +705,7 @@ const CHATS=[
 ];
 const sent=[];
 let sentAny=false,phoneOpen=false,batt=3,battTimers=[];
+if(CONFIG.testPhone){batt=100;$('bat').textContent='电量 100%';$('bat').style.color='#8ad0a0'}
 const listEl=$('list'),msgsEl=$('msgs'),inp=$('inp'),txt=$('txt'),back=$('back'),ttl=$('ttl');
 function preview(c){const l=c.msgs.filter(m=>m[0]!=='ts').slice(-1)[0];if(!l)return '';let s=l[1].replace(/\n/g,' ');if(s.startsWith('[img'))s='[图片]';if(s.startsWith('[voice'))s='[语音]';if(s.startsWith('[file:'))s='[文件] '+s.slice(6,-1).split('|')[0];return c.grp&&l[0]!=='me'?l[0]+'：'+s:s}
 function renderList(){listEl.innerHTML=CHATS.map((c,i)=>'<div class="it'+(c.pin?' pin':'')+'" data-i="'+i+'"><div class="av'+(c.id==='self'?' shk':'')+'" style="background:'+c.col+'">'+c.av+'</div><div class="tx"><div class="nm"><span>'+c.name+'</span><i>'+c.time+'</i></div><div class="pv"></div></div></div>').join('');
@@ -885,7 +887,7 @@ function doSend(){
   cur.msgs.push(['me',v]);sent.push([cur.name,v]);addMsg('me',v,false);txt.value='';msgsEl.scrollTop=msgsEl.scrollHeight;
   cur.time='刚刚';
   if(cur.id==='work')workReply(cur,v);
-  if(!sentAny){sentAny=true;battTimers.push(setTimeout(()=>setBatt(1),9000),setTimeout(phoneDies,22000))}
+  if(!sentAny&&!CONFIG.testPhone){sentAny=true;battTimers.push(setTimeout(()=>setBatt(1),9000),setTimeout(phoneDies,22000))}
 }
 $('send').addEventListener('click',doSend);
 txt.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();doSend()}});
@@ -906,7 +908,7 @@ $('rhint').addEventListener('click',openPhone);
 function openPhone(){
   if(phoneOpen||roomState!=='phone')return;phoneOpen=true;unlockAudio();
   $('rhint').style.opacity=0;renderList();$('phone').classList.add('open');
-  battTimers.push(setTimeout(()=>setBatt(2),35000),setTimeout(()=>setBatt(1),70000),setTimeout(phoneDies,92000));
+  if(!CONFIG.testPhone)battTimers.push(setTimeout(()=>setBatt(2),35000),setTimeout(()=>setBatt(1),70000),setTimeout(phoneDies,92000));
 }
 async function goOut(){
   if(!canGo)return;canGo=false;unlockAudio();
