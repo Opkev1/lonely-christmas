@@ -79,9 +79,14 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
 #tabs button.on{color:#e8c060}
 .ub{display:inline-block;min-width:1.45em;height:1.45em;line-height:1.45em;border-radius:.73em;background:#e04848;color:#fff;font-size:.68em;font-weight:bold;font-style:normal;text-align:center;padding:0 .35em;margin-left:.4em;vertical-align:.15em;box-sizing:border-box}
 .it .av{position:relative}
+.ub[hidden]{display:none}
+#back *,#tabs button *{pointer-events:none}
 .it .av .ub{position:absolute;top:-.5em;right:-.55em;margin:0;font-size:.62em}
-#nt{position:absolute;left:.6em;right:.6em;top:.35em;background:#262b3cf2;border-radius:.6em;padding:.55em .85em;font-size:.8em;transform:translateY(-140%);opacity:0;transition:transform .3s,opacity .3s;z-index:6;cursor:pointer;box-shadow:0 4px 14px #0009}
+#nt{position:absolute;left:.6em;right:.6em;top:.35em;background:#262b3cf2;border-radius:.6em;padding:.55em .85em;font-size:.8em;transform:translateY(-6px);opacity:0;transition:transform .3s,opacity .3s;z-index:6;cursor:pointer;box-shadow:0 4px 14px #0009}
+#nt:not(.on){pointer-events:none;visibility:hidden;transition:transform .3s,opacity .3s,visibility 0s .3s}
 #nt.on{transform:none;opacity:1}
+#phone,#phone button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#phone input{user-select:text;-webkit-user-select:text}
 #nt b{display:block;color:#e8c060;font-weight:normal;font-size:.85em;margin-bottom:.2em}
 #nt span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#dfe2ec}
 .fend{text-align:center;color:#4a5070;font-size:.75em;padding:1.4em 0 2em}
@@ -120,12 +125,12 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
   <div id="rhint"></div>
   <div id="phone">
     <div class="bar"><span>23:52</span><span id="bat">电量 3%</span></div>
-    <div class="hd"><button id="back" class="hide">‹ 返回</button><span id="ttl">‹</span></div>
+    <div class="hd"><button id="back" class="hide">‹ 返回<b class="ub" id="bkub" hidden></b></button><span id="ttl">‹</span></div>
     <div id="list"></div>
     <div id="msgs" class="hide"></div>
     <div id="feed" class="hide"></div>
     <div id="inp" class="hide"><input id="txt" autocomplete="off" maxlength="80" placeholder="说点什么"><button id="send">发送</button></div>
-    <div id="tabs"><button data-t="chat" class="on">消息</button><button data-t="feed">朋友圈</button></div>
+    <div id="tabs"><button data-t="chat" class="on">消息<b class="ub" id="tbub" hidden></b></button><button data-t="feed">朋友圈</button></div>
     <div id="nt"><b></b><span></span></div>
     <div id="toast">电量不足</div>
     <div id="off"></div>
@@ -165,7 +170,7 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
 {
 const CONFIG={
   musicUrl:'song.mp3',
-  testPhone:true,
+  testPhone:false,
   muffleRoom:true,
   voiceText:'多想要向过去告别，当季节不停更迭，oh, 却永远少一点坚决，在这寂寞的季节。',
   dialogue:[
@@ -708,13 +713,13 @@ const CHATS=[
  {id:'hu',un:4,grp:1,name:'黑虎阿福和6个公主',av:'虎',col:'#e8b830',time:'20:47',msgs:[['ts','今天 20:41'],['Larry','有没有战斗'],['Jackie','吃饭'],['Alex','你不是刚吃过么'],['Jackie','困了'],['Xingbotian','神了'],['Lee','神了'],['Larry','神了']]},
  {id:'lin',un:2,grp:1,name:'于无声处听惊雷',av:'雷',col:'#d898c0',time:'22:31',msgs:[['ts','今天 21:56'],['小奶咪','买了否冷'],['S.T.J','小奶咪你扎啤吧'],['Sleeping bob','有没有人打洲'],['Mark徐帜','来'],['ts','今天 22:31'],['小奶咪','[voice:26]'],['吴戊铎','想回到喆个时候']]},
  {id:'usc',un:2,grp:1,name:'USC Games',av:'U',col:'#c84a4a',time:'昨天',msgs:[['ts','12月19日 17:02'],['Admin','Reminder: the lab is closed Dec 20 – Jan 4. Have a great break everyone!'],['Kevin','flying home tomorrow lol'],['Priya','same, see y\'all in Jan'],['Sam','anyone still in LA over break? wanna playtest my build'],['ts','12月20日 11:40'],['Kevin','landed'],['ts','昨天 23:08'],['Sam','guess it\'s just me then haha']]},
- {id:'val',un:1,grp:1,name:'Valorant 五排',av:'V',col:'#e05a5a',time:'22:58',msgs:[['ts','今天 22:10'],['zmjjkk','今晚打不打'],['阿泽','回国了 延迟三百'],['大头','在我奶奶家 没电脑'],['zmjjkk','……'],['zmjjkk','那我自己排了'],['ts','今天 22:58'],['cxy','k神开播了']]},
+ {id:'val',un:1,grp:1,name:'Valorant 五排',av:'V',col:'#e05a5a',time:'22:58',msgs:[['ts','今天 22:10'],['zmjjkk','今晚打不打'],['阿泽','回国了 延迟三百'],['大头','在我奶奶家 没电脑'],['zmjjkk','……'],['zmjjkk','那我自己排了']]},
  {id:'rent',un:1,grp:1,name:'USC 租房转租互助',av:'租',col:'#8aa0c8',time:'18:22',msgs:[['ts','今天 17:50'],['Amy','寒假转租一个月，Figueroa 附近，有意私聊'],['小陈','求问今天超市几点关门'],['Ryan','好像五点就关了'],['小陈','完了']]},
  {id:'fat',grp:1,un:5,name:'USC全脂俱乐部',av:'脂',col:'#e8a050',time:'19:26',msgs:[['ts','今天 12:30'],['胖虎','[img:noodle]'],['胖虎','回国第一顿，重庆小面二两加煎蛋'],['阿May','[img:bbq]'],['阿May','东北烧烤，这一盘才三十块'],['Jerry','你们能不能别发了'],['ts','今天 19:20'],['小鱼','[img:dumpling]'],['小鱼','我妈包的韭菜鸡蛋馅'],['阿May','[img:milktea]'],['胖虎','茶颜悦色排了一小时，值'],['Jerry','我在 LA 吃 Panda Express'],['小鱼','抱抱']]},
 ];
 const sent=[];
 let sentAny=false,phoneOpen=false,batt=3,battTimers=[];
-let SEQ=100;CHATS.forEach((c,i)=>c.seq=100-i);
+let SEQ=100,famReplied=false;CHATS.forEach((c,i)=>c.seq=100-i);
 const bdg=n=>n?'<b class="ub">'+(n>99?'99+':n)+'</b>':'';
 if(CONFIG.testPhone){batt=100;$('bat').textContent='电量 100%';$('bat').style.color='#8ad0a0'}
 const listEl=$('list'),msgsEl=$('msgs'),inp=$('inp'),txt=$('txt'),back=$('back'),ttl=$('ttl');
@@ -722,7 +727,7 @@ function preview(c){const l=c.msgs.filter(m=>m[0]!=='ts').slice(-1)[0];if(!l)ret
 function renderList(){const ord=CHATS.map((c,i)=>i).sort((a,b)=>{const A=CHATS[a],B=CHATS[b];if(!!A.pin!==!!B.pin)return A.pin?-1:1;if(A.pin)return a-b;return B.seq-A.seq});
   listEl.innerHTML=ord.map(i=>{const c=CHATS[i];return '<div class="it'+(c.pin?' pin':'')+'" data-i="'+i+'"><div class="av'+(c.id==='self'?' shk':'')+'" style="background:'+c.col+'">'+c.av+bdg(c.un)+'</div><div class="tx"><div class="nm"><span>'+c.name+'</span><i>'+c.time+'</i></div><div class="pv"></div></div></div>'}).join('');
   listEl.querySelectorAll('.it').forEach(d=>d.querySelector('.pv').textContent=preview(CHATS[+d.dataset.i]));badges()}
-function badges(){const tot=CHATS.reduce((a,c)=>a+(c.un||0),0);back.innerHTML='‹ 返回'+bdg(tot);tabsEl.querySelector('[data-t=chat]').innerHTML='消息'+bdg(tot)}
+function badges(){const tot=CHATS.reduce((a,c)=>a+(c.un||0),0),t=tot>99?'99+':String(tot);['bkub','tbub'].forEach(id=>{const e=$(id);if(e.textContent!==t)e.textContent=t;e.hidden=!tot})}
 function avCol(n,c){return n==='me'?'#3c4a66':c.col}
 let cur=null;
 function openChat(i){
@@ -948,9 +953,9 @@ function pushMsg(chat,who,text,notify){chat.msgs.push([who,text]);chat.time='刚
   else{chat.un=(chat.un||0)+1;if(notify)banner(chat)}
   if(!cur&&!listEl.classList.contains('hide'))renderList();else badges()}
 let ntT=0;const ntEl=$('nt');
-function banner(c){ntEl.dataset.i=CHATS.indexOf(c);ntEl.querySelector('b').textContent=c.name;ntEl.querySelector('span').textContent=preview(c);ntEl.classList.add('on');clearTimeout(ntT);ntT=setTimeout(()=>ntEl.classList.remove('on'),2800)}
+function banner(c){const hd=document.querySelector('#phone .hd');ntEl.style.top=(hd.offsetTop+hd.offsetHeight+6)+'px';ntEl.dataset.i=CHATS.indexOf(c);ntEl.querySelector('b').textContent=c.name;ntEl.querySelector('span').textContent=preview(c);ntEl.classList.add('on');clearTimeout(ntT);ntT=setTimeout(()=>ntEl.classList.remove('on'),2800)}
 ntEl.addEventListener('click',e=>{e.stopPropagation();ntEl.classList.remove('on');if(dead)return;closePops();txt.blur();openChat(+ntEl.dataset.i)});
-const PUSH=[[6,'fam','妈','你在干嘛呢'],[9,'fam','妈','我们准备吃饭了'],[14,'jie','李昊','下班了，老地方？'],[17,'jie','沈剑红','走'],[21,'val','cxy','开了开了 快来看'],[26,'fat','胖虎','[img:hotpot]'],[29,'fat','胖虎','火锅局，五个人点了十二盘肉'],[33,'hu','Alex','谁来'],[35,'hu','Larry','来了'],[39,'fam','okq','[img:dinner]'],[43,'jie','真萎成','我也来'],[47,'lin','小奶咪','[img:bbq]'],[50,'lin','S.T.J','冲'],[55,'usc','Kevin','[img:tree]'],[58,'usc','Priya','merry xmas guys!!'],[64,'fam','爸','那我们先吃了'],[70,'fat','小鱼','[img:dumpling]'],[76,'jie','沈剑红','[img:hotpot]'],[82,'hu','Lee','神了'],[88,'fam','妈','[img:dinner]']];
+const PUSH=[[10,'fam','妈','你在干嘛呢'],[15,'fam','妈','我们准备吃饭了'],[28,'jie','李昊','下班了，老地方？'],[38,'val','阿泽','k神开播了'],[43,'val','cxy','真的假的'],[48,'val','cxy','我去真开播了'],[59,'fat','胖虎','[img:hotpot]'],[71,'hu','Alex','谁来'],[76,'hu','Larry','来'],[87,'fam','okq','[img:selfie]'],[98,'jie','沈剑红','走'],[103,'jie','真萎成','我也来'],[113,'usc','Priya','merry xmas guys!!']];
 function workReply(chat,v){
   if(/收到/.test(v))['小王','小李','阿Ken','Mia','老周'].forEach((n,i)=>setTimeout(()=>pushMsg(chat,n,'收到'),900+i*650+Math.random()*400));
   else setTimeout(()=>pushMsg(chat,'组长','请不要在工作群发与工作无关的东西'),1400);
@@ -960,7 +965,7 @@ function doSend(){
   cur.msgs.push(['me',v]);sent.push([cur.name,v]);addMsg('me',v,false);txt.value='';msgsEl.scrollTop=msgsEl.scrollHeight;
   cur.time='刚刚';cur.seq=++SEQ;
   if(cur.id==='work')workReply(cur,v);
-  if(!sentAny&&!CONFIG.testPhone){sentAny=true;battTimers.push(setTimeout(()=>setBatt(1),9000),setTimeout(phoneDies,22000))}
+  if(cur.id==='fam'&&!famReplied){famReplied=true;const c=cur;setTimeout(()=>pushMsg(c,'妈','现在在吃饭，等一下看',true),2500)}
 }
 $('send').addEventListener('click',doSend);
 txt.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();doSend()}});
@@ -981,8 +986,8 @@ $('rhint').addEventListener('click',openPhone);
 function openPhone(){
   if(phoneOpen||roomState!=='phone')return;phoneOpen=true;unlockAudio();
   $('rhint').style.opacity=0;renderList();$('phone').classList.add('open');
-  PUSH.forEach(([t,id,w,m])=>battTimers.push(setTimeout(()=>{if(!dead)pushMsg(CHATS.find(c=>c.id===id),w,m,true)},t*1000)));
-  if(!CONFIG.testPhone)battTimers.push(setTimeout(()=>setBatt(2),35000),setTimeout(()=>setBatt(1),70000),setTimeout(phoneDies,92000));
+  PUSH.forEach(([t,id,w,m])=>battTimers.push(setTimeout(()=>{if(dead||(id==='fam'&&w==='妈'&&famReplied))return;pushMsg(CHATS.find(c=>c.id===id),w,m,true)},t*1000)));
+  if(!CONFIG.testPhone)battTimers.push(setTimeout(()=>setBatt(2),45000),setTimeout(()=>setBatt(1),90000),setTimeout(phoneDies,120000));
 }
 async function goOut(){
   if(!canGo)return;canGo=false;unlockAudio();
