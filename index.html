@@ -77,6 +77,14 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
 #tabs{display:flex;border-top:1px solid #22263a;background:#0c0e14}
 #tabs button{flex:1;font:inherit;font-size:.85em;background:none;border:0;color:#5c6280;padding:.7em 0 calc(.7em + env(safe-area-inset-bottom));min-height:44px;cursor:pointer}
 #tabs button.on{color:#e8c060}
+.ub{display:inline-block;min-width:1.45em;height:1.45em;line-height:1.45em;border-radius:.73em;background:#e04848;color:#fff;font-size:.68em;font-weight:bold;font-style:normal;text-align:center;padding:0 .35em;margin-left:.4em;vertical-align:.15em;box-sizing:border-box}
+.it .av{position:relative}
+.it .av .ub{position:absolute;top:-.5em;right:-.55em;margin:0;font-size:.62em}
+#nt{position:absolute;left:.6em;right:.6em;top:.35em;background:#262b3cf2;border-radius:.6em;padding:.55em .85em;font-size:.8em;transform:translateY(-140%);opacity:0;transition:transform .3s,opacity .3s;z-index:6;cursor:pointer;box-shadow:0 4px 14px #0009}
+#nt.on{transform:none;opacity:1}
+#nt b{display:block;color:#e8c060;font-weight:normal;font-size:.85em;margin-bottom:.2em}
+#nt span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#dfe2ec}
+.fend{text-align:center;color:#4a5070;font-size:.75em;padding:1.4em 0 2em}
 .cv{position:relative;margin-bottom:2.2em}
 .cv canvas{width:100%;height:auto;display:block}
 .cv .me{position:absolute;right:1em;bottom:-1.4em;display:flex;align-items:flex-end;gap:.6em;font-size:.95em}
@@ -118,6 +126,7 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
     <div id="feed" class="hide"></div>
     <div id="inp" class="hide"><input id="txt" autocomplete="off" maxlength="80" placeholder="说点什么"><button id="send">发送</button></div>
     <div id="tabs"><button data-t="chat" class="on">消息</button><button data-t="feed">朋友圈</button></div>
+    <div id="nt"><b></b><span></span></div>
     <div id="toast">电量不足</div>
     <div id="off"></div>
   </div>
@@ -691,30 +700,34 @@ $('rhint').addEventListener('click',()=>{});
 /* ---------- phone ---------- */
 const CHATS=[
  {id:'self',pin:1,name:'Opkev1',av:'',col:'#e8c060',time:'昨天',msgs:[['ts','12月20日'],['me','记得交房租'],['ts','12月22日 23:15'],['me','[img:tree]'],['ts','昨天 02:41'],['me','[file:7.m4a|0:47]'],['me','[file:Agreement.pdf|1.2 MB]'],['ts','昨天 18:03'],['me','鸡蛋\n牛奶\n番茄\n沐浴露']]},
+ {id:'tl',pin:1,name:'TL',av:'T',col:'#9aa4c0',time:'12月21日',msgs:[['ts','12月21日 21:30'],['TL','什么时候回来'],['me','今年应该不回了'],['TL','什么时候回来带你骑马'],['me','ok']]},
+ {id:'coach',pin:1,name:'教练',av:'教',col:'#d06a4a',time:'12月20日',msgs:[['ts','12月20日 22:10'],['教练','今年回来不'],['me','不回来了，明年暑假回'],['教练','ok'],['教练','暑假爽钢'],['教练','有感觉么'],['me','包的'],['me','昨天梦到你了'],['me','问你怎么做饮食'],['me','你说碳循环'],['me','薯片薯条加薯饼'],['教练','那毕竟我们是对手']]},
  {id:'fam',grp:1,name:'相亲相爱一家人',av:'家',col:'#e8a070',time:'19:08',msgs:[['ts','今天 18:41'],['妈','[img:dinner]'],['爸','今年又不回来啊'],['妈','那边冷不冷，多穿点'],['okq','< (￣︶￣)>'],['me','项目忙，过阵子再说'],['ts','今天 19:08'],['妈','好，注意身体']]},
  {id:'jie',grp:1,name:'李昊、真萎成、沈剑红',av:'群',col:'#7fb6e8',time:'昨天',msgs:[['ts','昨天 20:14'],['沈剑红','明天过节出不出来聚聚'],['李昊','不行，我上班，但是晚点可以，真萎成呢'],['沈剑红','问都不用问，包不出来的']]},
  {id:'work',grp:1,name:'项目组',av:'项',col:'#8ad0a0',time:'21:40',msgs:[['ts','今天 21:40'],['组长','@所有人 明早 9 点对一下方案'],['小王','收到'],['小李','收到'],['阿Ken','收到']]},
- {id:'tl',name:'TL',av:'T',col:'#9aa4c0',time:'12月21日',msgs:[['ts','12月21日 21:30'],['TL','什么时候回来'],['me','今年应该不回了'],['TL','什么时候回来带你骑马'],['me','ok']]},
- {id:'lin',grp:1,name:'于无声处听惊雷',av:'雷',col:'#d898c0',time:'22:31',msgs:[['ts','今天 21:56'],['小奶咪','买了否冷'],['S.T.J','小奶咪你扎啤吧'],['Sleeping bob','有没有人打洲'],['Mark徐帜','来'],['ts','今天 22:31'],['小奶咪','[voice:26]'],['吴戊铎','想回到喆个时候']]},
- {id:'usc',grp:1,name:'USC Games',av:'U',col:'#c84a4a',time:'昨天',msgs:[['ts','12月19日 17:02'],['Admin','Reminder: the lab is closed Dec 20 – Jan 4. Have a great break everyone!'],['Kevin','flying home tomorrow lol'],['Priya','same, see y\'all in Jan'],['Sam','anyone still in LA over break? wanna playtest my build'],['ts','12月20日 11:40'],['Kevin','landed'],['ts','昨天 23:08'],['Sam','guess it\'s just me then haha']]},
- {id:'family2',grp:1,name:'老家亲戚群（89）',av:'亲',col:'#e8a070',time:'21:15',msgs:[['ts','今天 20:02'],['三姑','[img:dinner]'],['二舅','今年人最齐的一次'],['三姑','就差在美国那个了'],['大伯','[img:hotpot]'],['二舅','明年一定要回来啊']]},
- {id:'val',grp:1,name:'Valorant 五排',av:'V',col:'#e05a5a',time:'22:58',msgs:[['ts','今天 22:10'],['zmjjkk','今晚打不打'],['阿泽','回国了 延迟三百'],['大头','在我奶奶家 没电脑'],['zmjjkk','……'],['zmjjkk','那我自己排了'],['ts','今天 22:58'],['cxy','k神开播了']]},
- {id:'rent',grp:1,name:'USC 租房转租互助',av:'租',col:'#8aa0c8',time:'18:22',msgs:[['ts','今天 17:50'],['Amy','寒假转租一个月，Figueroa 附近，有意私聊'],['小陈','求问今天超市几点关门'],['Ryan','好像五点就关了'],['小陈','完了']]},
- {id:'gym',grp:1,name:'早起健身打卡',av:'健',col:'#6ac890',time:'昨天',msgs:[['ts','昨天 07:02'],['Coach Leo','今天也要打卡哦 💪'],['ts','昨天 21:40'],['Coach Leo','节日快乐，明天放假一天！']]},
- {id:'hu',grp:1,name:'黑虎阿福和6个公主',av:'虎',col:'#e8b830',time:'20:47',msgs:[['ts','今天 20:41'],['Larry','有没有战斗'],['Jackie','吃饭'],['Alex','你不是刚吃过么'],['Jackie','困了'],['Xingbotian','神了'],['Lee','神了'],['Larry','神了']]},
+ {id:'hu',un:4,grp:1,name:'黑虎阿福和6个公主',av:'虎',col:'#e8b830',time:'20:47',msgs:[['ts','今天 20:41'],['Larry','有没有战斗'],['Jackie','吃饭'],['Alex','你不是刚吃过么'],['Jackie','困了'],['Xingbotian','神了'],['Lee','神了'],['Larry','神了']]},
+ {id:'lin',un:2,grp:1,name:'于无声处听惊雷',av:'雷',col:'#d898c0',time:'22:31',msgs:[['ts','今天 21:56'],['小奶咪','买了否冷'],['S.T.J','小奶咪你扎啤吧'],['Sleeping bob','有没有人打洲'],['Mark徐帜','来'],['ts','今天 22:31'],['小奶咪','[voice:26]'],['吴戊铎','想回到喆个时候']]},
+ {id:'usc',un:2,grp:1,name:'USC Games',av:'U',col:'#c84a4a',time:'昨天',msgs:[['ts','12月19日 17:02'],['Admin','Reminder: the lab is closed Dec 20 – Jan 4. Have a great break everyone!'],['Kevin','flying home tomorrow lol'],['Priya','same, see y\'all in Jan'],['Sam','anyone still in LA over break? wanna playtest my build'],['ts','12月20日 11:40'],['Kevin','landed'],['ts','昨天 23:08'],['Sam','guess it\'s just me then haha']]},
+ {id:'val',un:1,grp:1,name:'Valorant 五排',av:'V',col:'#e05a5a',time:'22:58',msgs:[['ts','今天 22:10'],['zmjjkk','今晚打不打'],['阿泽','回国了 延迟三百'],['大头','在我奶奶家 没电脑'],['zmjjkk','……'],['zmjjkk','那我自己排了'],['ts','今天 22:58'],['cxy','k神开播了']]},
+ {id:'rent',un:1,grp:1,name:'USC 租房转租互助',av:'租',col:'#8aa0c8',time:'18:22',msgs:[['ts','今天 17:50'],['Amy','寒假转租一个月，Figueroa 附近，有意私聊'],['小陈','求问今天超市几点关门'],['Ryan','好像五点就关了'],['小陈','完了']]},
+ {id:'fat',grp:1,un:5,name:'USC全脂俱乐部',av:'脂',col:'#e8a050',time:'19:26',msgs:[['ts','今天 12:30'],['胖虎','[img:noodle]'],['胖虎','回国第一顿，重庆小面二两加煎蛋'],['阿May','[img:bbq]'],['阿May','东北烧烤，这一盘才三十块'],['Jerry','你们能不能别发了'],['ts','今天 19:20'],['小鱼','[img:dumpling]'],['小鱼','我妈包的韭菜鸡蛋馅'],['阿May','[img:milktea]'],['胖虎','茶颜悦色排了一小时，值'],['Jerry','我在 LA 吃 Panda Express'],['小鱼','抱抱']]},
 ];
 const sent=[];
 let sentAny=false,phoneOpen=false,batt=3,battTimers=[];
+let SEQ=100;CHATS.forEach((c,i)=>c.seq=100-i);
+const bdg=n=>n?'<b class="ub">'+(n>99?'99+':n)+'</b>':'';
 if(CONFIG.testPhone){batt=100;$('bat').textContent='电量 100%';$('bat').style.color='#8ad0a0'}
 const listEl=$('list'),msgsEl=$('msgs'),inp=$('inp'),txt=$('txt'),back=$('back'),ttl=$('ttl');
 function preview(c){const l=c.msgs.filter(m=>m[0]!=='ts').slice(-1)[0];if(!l)return '';let s=l[1].replace(/\n/g,' ');if(s.startsWith('[img'))s='[图片]';if(s.startsWith('[voice'))s='[语音]';if(s.startsWith('[file:'))s='[文件] '+s.slice(6,-1).split('|')[0];return c.grp&&l[0]!=='me'?l[0]+'：'+s:s}
-function renderList(){listEl.innerHTML=CHATS.map((c,i)=>'<div class="it'+(c.pin?' pin':'')+'" data-i="'+i+'"><div class="av'+(c.id==='self'?' shk':'')+'" style="background:'+c.col+'">'+c.av+'</div><div class="tx"><div class="nm"><span>'+c.name+'</span><i>'+c.time+'</i></div><div class="pv"></div></div></div>').join('');
-  listEl.querySelectorAll('.pv').forEach((d,i)=>d.textContent=preview(CHATS[i]))}
+function renderList(){const ord=CHATS.map((c,i)=>i).sort((a,b)=>{const A=CHATS[a],B=CHATS[b];if(!!A.pin!==!!B.pin)return A.pin?-1:1;if(A.pin)return a-b;return B.seq-A.seq});
+  listEl.innerHTML=ord.map(i=>{const c=CHATS[i];return '<div class="it'+(c.pin?' pin':'')+'" data-i="'+i+'"><div class="av'+(c.id==='self'?' shk':'')+'" style="background:'+c.col+'">'+c.av+bdg(c.un)+'</div><div class="tx"><div class="nm"><span>'+c.name+'</span><i>'+c.time+'</i></div><div class="pv"></div></div></div>'}).join('');
+  listEl.querySelectorAll('.it').forEach(d=>d.querySelector('.pv').textContent=preview(CHATS[+d.dataset.i]));badges()}
+function badges(){const tot=CHATS.reduce((a,c)=>a+(c.un||0),0);back.innerHTML='‹ 返回'+bdg(tot);tabsEl.querySelector('[data-t=chat]').innerHTML='消息'+bdg(tot)}
 function avCol(n,c){return n==='me'?'#3c4a66':c.col}
 let cur=null;
 function openChat(i){
   tabsEl.classList.add('hide');feedEl.classList.add('hide');
-  cur=CHATS[i];ttl.textContent=cur.name;back.classList.remove('hide');listEl.classList.add('hide');msgsEl.classList.remove('hide');inp.classList.remove('hide');
+  cur=CHATS[i];cur.un=0;badges();ttl.textContent=cur.name;back.classList.remove('hide');listEl.classList.add('hide');msgsEl.classList.remove('hide');inp.classList.remove('hide');
   msgsEl.innerHTML='';const grp=!!cur.grp;
   cur.msgs.forEach(m=>addMsg(m[0],m[1],grp));
   msgsEl.scrollTop=msgsEl.scrollHeight;
@@ -725,7 +738,7 @@ function addMsg(who,text,grp){
   const av=document.createElement('div');av.className='av'+(me?' shk':'');av.style.background=me?'#3c4a66':cur.col;av.style.color=me?'#eef0f5':'#0f1118';av.textContent=me?'':(who==='妈'||who==='爸'||who==='小姨'||grp?who[0]:cur.av);
   const w=document.createElement('div');w.className='w';
   if(grp&&!me){const n=document.createElement('div');n.className='who';n.textContent=who;w.appendChild(n)}
-  if(text.startsWith('[img:')){const c=document.createElement('canvas');c.width=48;c.height=36;pic(c.getContext('2d'),text.slice(5,-1));w.appendChild(c)}
+  if(text.startsWith('[img:')){const k=text.slice(5,-1),c=document.createElement('canvas');if(k==='dinner'||k==='tree'){c.width=48;c.height=36;pic(c.getContext('2d'),k)}else{c.width=64;c.height=48;photo(c,k,text.length*31+msgsEl.children.length)}w.appendChild(c)}
   else if(text.startsWith('[voice:')){const sec=+text.slice(7,-1);const v=document.createElement('div');v.className='b vo';v.style.width=Math.min(12,4.5+sec*0.25)+'em';v.innerHTML='<svg viewBox="0 0 12 14" width="0.85em" height="1em" aria-hidden="true"><circle cx="2" cy="7" r="1.4" fill="currentColor"/><path d="M5 3.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M8 1a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.4" fill="none"/></svg><span></span>';v.lastChild.textContent=sec+'″';w.appendChild(v);if(CONFIG.voiceText){const tr=document.createElement('div');tr.className='tr';tr.textContent=CONFIG.voiceText;w.appendChild(tr)}}
   else if(text.startsWith('[file:')){const [nm,sz]=text.slice(6,-1).split('|');const ext=nm.split('.').pop().toUpperCase();const f=document.createElement('div');f.className='fl';const ic=document.createElement('div');ic.className='fi'+(ext==='PDF'?' pdf':'');ic.textContent=ext;const tx=document.createElement('div');const a=document.createElement('div');a.textContent=nm;const b2=document.createElement('div');b2.className='fs';b2.textContent=sz;tx.appendChild(a);tx.appendChild(b2);f.appendChild(tx);f.appendChild(ic);w.appendChild(f)}
   else{const b=document.createElement('div');b.className='b';b.textContent=text;w.appendChild(b)}
@@ -754,6 +767,16 @@ function fig(x,r,cx,by,h,opt){
 function lights(x,r,w,h,n){for(let i=0;i<n;i++){x.fillStyle=['#ffd860','#ff5a5a','#6ac8ff','#ff9ad0','#8af0a0'][i%5];x.fillRect(Math.floor(r()*w),Math.floor(r()*h),1,1)}}
 function xtree(x,r,cx,by,h){for(let y=0;y<h;y++){const hw=Math.round(y*0.42);x.fillStyle=y%4<2?'#1d6436':'#175530';x.fillRect(cx-hw,by-h+y,hw*2+1,1)}x.fillStyle='#4a2c18';x.fillRect(cx-1,by,3,3);x.fillStyle='#ffe070';x.fillRect(cx-1,by-h-2,3,3);for(let i=0;i<h;i++){const y=by-h+Math.floor(r()*h),hw=Math.round((y-by+h)*0.42);x.fillStyle=['#ffd860','#ff5a5a','#6ac8ff','#ffffff'][i%4];x.fillRect(cx-hw+Math.floor(r()*(hw*2+1)),y,1,1)}}
 function gift(x,cx,by,w,h,c){x.fillStyle=c;x.fillRect(cx,by-h,w,h);x.fillStyle='#f4f0e8';x.fillRect(cx+Math.floor(w/2),by-h,1,h);x.fillRect(cx,by-h+Math.floor(h/2),w,1)}
+const disc=(x,cx,cy,rx,ry,col)=>{x.fillStyle=col;for(let dy=-ry;dy<=ry;dy++){const w=Math.round(rx*Math.sqrt(Math.max(0,1-(dy*dy)/(ry*ry))));x.fillRect(cx-w,cy+dy,w*2+1,1)}};
+const tri=(x,cx,by,h,hw,col,cap)=>{for(let y=0;y<h;y++){const w=Math.round(hw*y/h);x.fillStyle=cap&&y<h*0.3?'#f4f6fb':col;x.fillRect(cx-w,by-h+y,w*2+1,1)}};
+const pine=(x,cx,by,h)=>{tri(x,cx,by-2,h,Math.max(2,Math.round(h*0.35)),'#1d5034');x.fillStyle='#3a2a1a';x.fillRect(cx,by-2,1,2)};
+const sky=(x,W,H,a,b,k)=>{for(let y=0;y<H*k;y++){x.fillStyle=y<H*k*0.5?a:b;x.fillRect(0,y,W,1)}};
+const FOOD={
+ noodle:(x,r,cx,cy)=>{disc(x,cx,cy+3,24,14,'#2a1a12');disc(x,cx,cy,24,14,'#f0ece4');disc(x,cx,cy,20,11,'#b8341f');x.fillStyle='#f0d070';for(let i=0;i<20;i++)x.fillRect(cx-16+Math.floor(r()*26),cy-8+Math.floor(r()*16),4+Math.floor(r()*5),1);disc(x,cx+8,cy-3,4,3,'#f8f4ec');disc(x,cx+8,cy-3,2,1,'#f0a020');x.fillStyle='#5ac060';for(let i=0;i<12;i++)x.fillRect(cx-14+Math.floor(r()*26),cy-7+Math.floor(r()*13),1,1);x.fillStyle='#a87a4a';for(let i=0;i<34;i++){x.fillRect(cx+6+i,cy-22+Math.round(i*0.3),1,1);x.fillRect(cx+9+i,cy-20+Math.round(i*0.3),1,1)}},
+ bbq:(x,r,cx,cy,W)=>{x.fillStyle='#b8bcc6';x.fillRect(6,cy-14,W-12,30);x.fillStyle='#d8dce4';x.fillRect(6,cy-14,W-12,1);for(let k=0;k<5;k++){const y0=cy-10+k*5;x.fillStyle='#d8c090';x.fillRect(8,y0+2,W-16,1);for(let j=0;j<5;j++){const xx=14+j*Math.round((W-30)/5)+k;x.fillStyle=j%2?'#8a3a1e':'#a8502a';x.fillRect(xx,y0,5,4);x.fillStyle='#d83020';if(r()<0.7)x.fillRect(xx+1+Math.floor(r()*3),y0+Math.floor(r()*3),1,1);x.fillStyle='#f0e8c0';if(r()<0.6)x.fillRect(xx+Math.floor(r()*4),y0+1,1,1)}}},
+ dumpling:(x,r,cx,cy)=>{disc(x,cx-6,cy+2,23,13,'#cfcac0');disc(x,cx-6,cy+1,22,12,'#f8f6f2');[[-18,-4],[-8,-6],[2,-4],[-14,4],[-4,5],[6,4]].forEach(([dx,dy])=>{disc(x,cx-1+dx,cy+dy+1,5,3,'#efe6d0');x.fillStyle='#cfc2a4';x.fillRect(cx-5+dx,cy+dy-1,9,1);x.fillRect(cx-3+dx,cy+dy-2,5,1)});disc(x,cx+26,cy+12,7,4,'#e8e4dc');disc(x,cx+26,cy+12,5,2,'#3a1a10')},
+ milktea:(x,r,cx,cy,W,H)=>{const w=18,top=Math.round(H*0.2),bot=Math.round(H*0.88);x.fillStyle='#c89a68';x.fillRect(cx-9,top+6,w,bot-top-6);x.fillStyle='#dab488';x.fillRect(cx-9,top+6,3,bot-top-6);x.fillStyle='#1a1010';for(let i=0;i<24;i++)x.fillRect(cx-8+Math.floor(r()*(w-3)),bot-9+Math.floor(r()*8),2,2);x.fillStyle='#e8eef4';x.fillRect(cx-10,top+3,w+2,3);x.fillStyle='#d84860';x.fillRect(cx+3,top-14,2,18);x.fillStyle='#f4f0e8';x.fillRect(cx-9,top+16,w,8);x.fillStyle='#c84a4a';x.fillRect(cx-3,top+18,6,4)}
+};
 function photo(c,type,sd){
   const x=c.getContext('2d'),W=c.width,H=c.height,r=prng(sd*7919+13);
   const wall=['#5a3a2a','#4a3a4a','#3a4a5a','#6a4a3a','#4a4038'][Math.floor(r()*5)];
@@ -800,6 +823,45 @@ function photo(c,type,sd){
     x.fillStyle=sk;x.fillRect(hx,hy+4,16,13);x.fillRect(hx+3,hy-10,7,15);
     x.fillStyle=sd;x.fillRect(hx,hy+8,16,1);x.fillRect(hx,hy+12,16,1);x.fillRect(hx+10,hy-10,1,14);x.fillRect(hx,hy+4,1,13);
     x.fillStyle='#ffe0d0';x.fillRect(hx+4,hy-9,4,3);
+  }else if(FOOD[type]){
+    x.fillStyle='#5a3a26';x.fillRect(0,0,W,H);x.fillStyle='#6a4630';for(let y=4;y<H;y+=9)x.fillRect(0,y,W,1);x.fillStyle='rgba(255,230,180,0.1)';x.fillRect(0,0,W,Math.round(H*0.4));
+    FOOD[type](x,r,Math.round(W/2),Math.round(H*0.52),W,H);
+  }else if(type==='beach'){
+    sky(x,W,H,'#5aa8e8','#8ac8f0',0.5);x.fillStyle='#fff0a0';x.fillRect(Math.round(W*0.78),5,6,6);
+    x.fillStyle='#2a88c0';x.fillRect(0,Math.round(H*0.5),W,Math.round(H*0.2));x.fillStyle='#e8f4ff';for(let i=0;i<12;i++)x.fillRect(Math.floor(r()*W),Math.round(H*0.52)+Math.floor(r()*H*0.16),3,1);
+    x.fillStyle='#ecd8a0';x.fillRect(0,Math.round(H*0.7),W,H);
+    const ux=Math.round(W*0.24),uy=Math.round(H*0.55);x.fillStyle='#e8e0d0';x.fillRect(ux,uy,1,Math.round(H*0.32));for(let dy=0;dy<7;dy++){const w=Math.round(2+dy*1.9);for(let xx=-w;xx<=w;xx++){x.fillStyle=Math.floor((xx+30)/4)%2?'#f4f0e8':'#e05a5a';x.fillRect(ux+xx,uy-7+dy,1,1)}}
+    const px=Math.round(W*0.85),py=Math.round(H*0.82);x.fillStyle='#7a5a30';for(let i=0;i<26;i++)x.fillRect(px-Math.round(i*0.25),py-i,2,1);x.fillStyle='#2f8a4a';for(let a=0;a<5;a++)for(let i=0;i<9;i++)x.fillRect(px-6+Math.round(Math.cos(a*1.3+0.3)*i),py-26+Math.round(Math.sin(a*1.3+0.3)*i*0.5)+Math.round(i*i*0.05),2,1);
+    fig(x,r,Math.round(W*0.52),Math.round(H*0.92),Math.round(H*0.4));if(r()<0.6)fig(x,r,Math.round(W*0.62),Math.round(H*0.92),Math.round(H*0.36));
+  }else if(type==='mountain'||type==='ski'){
+    sky(x,W,H,'#6aa0d8','#a8c8ec',0.7);
+    tri(x,Math.round(W*0.3),Math.round(H*0.62),Math.round(H*0.46),Math.round(W*0.32),'#6a7a98',1);tri(x,Math.round(W*0.72),Math.round(H*0.62),Math.round(H*0.56),Math.round(W*0.36),'#5a6a8a',1);
+    if(type==='ski'){x.fillStyle='#eef2f8';for(let y=Math.round(H*0.5);y<H;y++)x.fillRect(0,y,Math.round(W*(1.4-(y/H))),1);x.fillStyle='#f4f6fb';x.fillRect(0,Math.round(H*0.62),W,H);for(let i=0;i<6;i++)pine(x,Math.round(W*(0.6+i*0.07)),Math.round(H*(0.66+(i%2)*0.06)),8+(i%3)*3);
+      const sx=Math.round(W*0.36),sy=Math.round(H*0.84);fig(x,r,sx,sy,Math.round(H*0.36),{hat:true});x.fillStyle='#e05a5a';x.fillRect(sx-8,sy,17,1);x.fillRect(sx-7,sy+2,17,1);x.fillStyle='#ffffff';for(let i=0;i<14;i++)x.fillRect(sx-14-Math.floor(r()*10),sy-2+Math.floor(r()*5),1,1)}
+    else{x.fillStyle='#3a5a48';x.fillRect(0,Math.round(H*0.62),W,H);x.fillStyle='#5a8ab8';x.fillRect(Math.round(W*0.1),Math.round(H*0.74),Math.round(W*0.6),Math.round(H*0.08));for(let i=0;i<8;i++)pine(x,Math.round(W*(0.05+i*0.13)),Math.round(H*(0.68+(i%2)*0.04)),7+(i%3)*3);fig(x,r,Math.round(W*0.8),Math.round(H*0.95),Math.round(H*0.34))}
+  }else if(type==='city'){
+    x.fillStyle='#141a3a';x.fillRect(0,0,W,H);x.fillStyle='#e8ecf6';for(let i=0;i<14;i++)x.fillRect(Math.floor(r()*W),Math.floor(r()*H*0.3),1,1);
+    const tx=Math.round(W*(0.3+r()*0.4));x.fillStyle='#2a3058';x.fillRect(tx-2,Math.round(H*0.08),4,H);x.fillRect(tx-5,Math.round(H*0.3),10,4);x.fillStyle='#ff5a5a';x.fillRect(tx-1,Math.round(H*0.06),2,2);
+    for(let bx=0;bx<W;){const w=7+Math.floor(r()*12),h=Math.round(H*(0.25+r()*0.4));x.fillStyle=['#1e2650','#252c58','#1a2046'][Math.floor(r()*3)];x.fillRect(bx,H-h,w,h);for(let y=H-h+2;y<H-2;y+=3)for(let xx=bx+1;xx<bx+w-1;xx+=2)if(r()<0.45){x.fillStyle=['#ffd860','#ffe8a0','#7fb6e8','#ff9ad0'][Math.floor(r()*4)];x.fillRect(xx,y,1,1)}bx+=w+1}
+    x.fillStyle='#2a2238';x.fillRect(0,H-6,W,6);fig(x,r,Math.round(W*0.5),H-1,Math.round(H*0.42),{});fig(x,r,Math.round(W*0.6),H-1,Math.round(H*0.38),{});
+  }else if(type==='aurora'){
+    x.fillStyle='#070b1e';x.fillRect(0,0,W,H);x.fillStyle='#e8ecf6';for(let i=0;i<30;i++)x.fillRect(Math.floor(r()*W),Math.floor(r()*H*0.6),1,1);
+    for(let b=0;b<2;b++){const base=H*(0.28+b*0.14),ph=r()*6;for(let xx=0;xx<W;xx++){const y0=Math.round(base+Math.sin(xx*0.09+ph)*H*0.08);for(let k=0;k<14;k++){x.fillStyle=k<4?'rgba(120,255,170,0.55)':k<9?'rgba(80,220,150,0.3)':'rgba(140,110,240,0.18)';x.fillRect(xx,y0-k,1,1)}}}
+    x.fillStyle='#05060c';for(let xx=0;xx<W;xx++){x.fillRect(xx,Math.round(H*0.78-Math.abs(Math.sin(xx*0.05))*H*0.14),1,H)}
+    x.fillStyle='#05060c';const fx=Math.round(W*0.62);x.fillRect(fx-2,Math.round(H*0.68),4,8);x.fillRect(fx-1,Math.round(H*0.64),3,4);
+  }else if(type==='temple'){
+    sky(x,W,H,'#8ab8e0','#c4dcf0',0.75);x.fillStyle='#9a9a90';x.fillRect(0,Math.round(H*0.82),W,H);
+    const gx=Math.round(W*0.5),gy=Math.round(H*0.22);x.fillStyle='#d03a2a';x.fillRect(gx-20,gy,40,4);x.fillRect(gx-17,gy+8,34,3);x.fillRect(gx-14,gy,4,Math.round(H*0.62));x.fillRect(gx+10,gy,4,Math.round(H*0.62));x.fillStyle='#1e1e28';x.fillRect(gx-22,gy-2,44,3);
+    for(let i=0;i<40;i++){x.fillStyle=['#e86a28','#d8402a','#f0a030'][i%3];const tx2=r()<0.5?Math.floor(r()*W*0.25):W-Math.floor(r()*W*0.25);x.fillRect(tx2,Math.floor(r()*H*0.6),2,2)}
+    fig(x,r,Math.round(W*0.46),Math.round(H*0.95),Math.round(H*0.36));fig(x,r,Math.round(W*0.56),Math.round(H*0.95),Math.round(H*0.34));
+  }else if(type==='plane'){
+    x.fillStyle='#c8ccd6';x.fillRect(0,0,W,H);disc(x,Math.round(W/2),Math.round(H/2),Math.round(W*0.34),Math.round(H*0.42),'#e0e4ec');disc(x,Math.round(W/2),Math.round(H/2),Math.round(W*0.28),Math.round(H*0.36),'#6aa8e8');
+    for(let i=0;i<6;i++)disc(x,Math.round(W*(0.3+r()*0.4)),Math.round(H*(0.55+r()*0.2)),4+Math.floor(r()*5),2+Math.floor(r()*2),'#f4f6fb');
+    x.fillStyle='#9aa0ac';for(let i=0;i<18;i++)x.fillRect(Math.round(W*0.36)+i,Math.round(H*0.62)-Math.round(i*0.4),Math.max(1,12-Math.round(i*0.6)),2);
+  }else if(type==='cat'){
+    x.fillStyle=wall;x.fillRect(0,0,W,H);x.fillStyle='#4a5a7a';x.fillRect(0,Math.round(H*0.5),W,Math.round(H*0.35));x.fillStyle='#5a6a8a';x.fillRect(0,Math.round(H*0.5),W,3);x.fillStyle='#2a2a32';x.fillRect(0,Math.round(H*0.85),W,H);
+    const cx=Math.round(W*0.45),cy=Math.round(H*0.52);x.fillStyle='#e8963a';x.fillRect(cx-12,cy-6,22,10);x.fillRect(cx+6,cy-12,10,9);x.fillRect(cx+6,cy-15,2,3);x.fillRect(cx+13,cy-15,2,3);x.fillRect(cx-18,cy-3,7,2);
+    x.fillStyle='#c8762a';for(let i=0;i<4;i++)x.fillRect(cx-9+i*5,cy-6,2,10);x.fillStyle='#1e1e28';x.fillRect(cx+8,cy-9,2,1);x.fillRect(cx+12,cy-9,2,1);x.fillStyle='#f0d0c0';x.fillRect(cx+10,cy-7,2,1);
   }else if(type==='lab'){
     x.fillStyle='#2a3040';x.fillRect(0,0,W,H);x.fillStyle='#1a1e2a';x.fillRect(0,Math.round(H*0.7),W,H);
     for(let i=0;i<3;i++){const mx=8+i*Math.round(W/3);x.fillStyle='#14161e';x.fillRect(mx,Math.round(H*0.36),18,13);x.fillStyle=i===1?'#4a7ac8':'#20242e';x.fillRect(mx+1,Math.round(H*0.36)+1,16,11);x.fillStyle='#14161e';x.fillRect(mx+8,Math.round(H*0.36)+13,2,4);x.fillStyle='#3a3e4a';x.fillRect(mx+4,Math.round(H*0.74),10,3);x.fillRect(mx+8,Math.round(H*0.74)+3,2,6)}
@@ -809,21 +871,21 @@ function photo(c,type,sd){
 }
 const FIXED=[
  ['妈','#e8a070','团圆饭，就差你了',['dinner'],'1小时前','爸, okq'],
- ['李昊','#7fb6e8','落地第一顿火锅，想死了',['hotpot'],'2小时前','沈剑红, 真萎成'],
+ ['李昊','#7fb6e8','落地第一顿火锅',['hotpot'],'2小时前','沈剑红, 真萎成'],
  ['小奶咪','#d898c0','小米年度总结',['thumbs'],'2小时前','S.T.J, 吴戊铎'],
- ['Kevin','#c84a4a','home for the holidays 🎄',['tree','snow','dinner'],'2小时前','Priya, Sam'],
+ ['Priya','#c84a4a','Cancun for a week, no laptop 🌴',['beach','beach','selfie'],'3小时前','Kevin, Sam'],
  ['okq','#e8a070','< (￣︶￣)>',['gifts'],'3小时前','妈'],
- ['Jackie','#e8b830','吃饭',['hotpot','dinner'],'3小时前','Larry, Alex, Lee, Xingbotian'],
- ['小奶咪','#d898c0','冷，但是开心',['snow'],'4小时前','S.T.J, Mark徐帜'],
- ['Priya','#c84a4a','Christmas Eve with the fam ❤️',['tree','selfie'],'5小时前','Kevin'],
- ['沈剑红','#7fb6e8','年年有今日，岁岁有今朝',['selfie','dinner','fireworks'],'5小时前','李昊'],
+ ['沈剑红','#7fb6e8','长白山零下二十度，滑了一整天',['ski','mountain'],'4小时前','李昊, 真萎成'],
+ ['Jackie','#e8b830','吃饭',['bbq','hotpot'],'4小时前','Larry, Alex, Lee, Xingbotian'],
+ ['Alex','#e8b830','冰岛 day3，极光出来了',['aurora'],'5小时前','Jackie, Larry'],
+ ['胖虎','#e8a050','今日份碳水',['noodle','dumpling','milktea'],'5小时前','阿May, 小鱼, Jerry'],
+ ['Kevin','#c84a4a','home for the holidays 🎄',['tree','snow','dinner'],'6小时前','Priya'],
  ['Sam','#c84a4a','merry xmas from the empty lab lol',['lab'],'7小时前',''],
- ['爸','#e8a070','今天包了三百个饺子',['dinner'],'8小时前','妈'],
+ ['爸','#e8a070','今天包了三百个饺子',['dumpling'],'8小时前','妈'],
  ['Mark徐帜','#d898c0','平安夜快乐',['fireworks'],'昨天','吴戊铎, 小奶咪']];
-const FNAMES=[['李昊','#7fb6e8'],['沈剑红','#7fb6e8'],['真萎成','#7fb6e8'],['小奶咪','#d898c0'],['S.T.J','#d898c0'],['Sleeping bob','#d898c0'],['吴戊铎','#d898c0'],['Larry','#e8b830'],['Alex','#e8b830'],['Lee','#e8b830'],['Xingbotian','#e8b830'],['Kevin','#c84a4a'],['Priya','#c84a4a'],['小王','#8ad0a0'],['小李','#8ad0a0'],['阿Ken','#8ad0a0'],['二舅','#e8a070'],['高中同学-小周','#9aa4c0'],['TL','#9aa4c0']];
-const FTXT=['一家人整整齐齐','回家真好','Merry Christmas!!','终于放假了','Home sweet home 🏠','第一次全家一起过圣诞','火锅yyds','好久没这么热闹了','Secret Santa 抽到了全场最贵的礼物','外面下雪了','年年都像今天就好了','Happy holidays from us 🎄','奶奶做的菜还是那个味道','和老同学们','Family photo time 📸','今晚不睡了','回来的第一天就胖了三斤','又是一年','谢谢你们一直都在','Reunited ❤️','小时候的房间还是老样子','妈妈说我瘦了'];
-const FSC=['dinner','hotpot','tree','snow','airport','fireworks','gifts','selfie'];
-let feedN=0,feedBuilt=false;
+const FNAMES=[['李昊','#7fb6e8'],['沈剑红','#7fb6e8'],['真萎成','#7fb6e8'],['小奶咪','#d898c0'],['S.T.J','#d898c0'],['Sleeping bob','#d898c0'],['吴戊铎','#d898c0'],['Mark徐帜','#d898c0'],['Larry','#e8b830'],['Alex','#e8b830'],['Lee','#e8b830'],['Xingbotian','#e8b830'],['Jackie','#e8b830'],['Kevin','#c84a4a'],['Priya','#c84a4a'],['小王','#8ad0a0'],['阿Ken','#8ad0a0'],['胖虎','#e8a050'],['阿May','#e8a050'],['小鱼','#e8a050'],['Jerry','#e8a050'],['zmjjkk','#e05a5a'],['cxy','#e05a5a'],['高中同学-小周','#9aa4c0']];
+const POOL=[['大理三天，每天都在晒太阳',['mountain','selfie']],['京都的红叶还剩最后一点',['temple']],['Tokyo 第一站，便利店买空了',['city','milktea']],['滑雪第一天，摔了四十次',['ski']],['三亚 28 度，羽绒服在行李箱里躺着',['beach']],['洪崖洞，人比灯多',['city','hotpot']],['楼下那家螺蛳粉还开着',['noodle']],['Vegas baby 🎰',['city']],['Yosemite after the snow',['mountain','snow']],['冰雪大世界，冻成冰棍',['snow','ski']],['今天第三杯奶茶',['milktea']],['回民街从头吃到尾',['bbq','noodle','dumpling']],['Hawaii 浮潜看到海龟了 🐢',['beach']],['陪我妈逛了一下午超市',['selfie']],['新疆的羊肉串是真的大',['bbq']],['我爸新学的菜，意外地能吃',['dinner']],['Seoul 下雪了 ❄️',['city','snow']],['被拉去相亲了，别问',['dinner']],['飞机上的云',['plane']],['Times Square 挤到怀疑人生',['city','selfie']],['早茶一口气点了十笼',['dumpling','milktea']],['家里的猫不认识我了',['cat']],['Banff 的湖冻住了，可以在上面走',['mountain','snow']],['今日目标：吃五顿',['noodle','bbq','dumpling']],['新滑雪板到了',['ski']],['和表弟去游乐园，坐了八次过山车',['selfie']],['回老家赶大集',['bbq','dumpling']],['海底捞生日歌，社死现场',['hotpot','selfie']],['Paris 圣诞集市 🎄',['city','tree']],['铁锅炖，一锅吃不完',['hotpot']],['海边跨年，位置已占好',['beach','fireworks']],['温泉泡到睡着',['mountain']],['小区放烟花了',['fireworks']],['今年第一顿饺子，形状随缘',['dumpling']],['乐高拼了三天，终于完工',['gifts']],['Secret Santa 抽到一双袜子',['gifts']],['冬天的海也挺好看',['beach']],['一碗米线管饱一下午',['noodle']],['露营冻醒三次，但星星很多',['mountain']],['Disneyland 烟花 ✨',['fireworks','selfie']],['热干面，回来的第一口',['noodle']],['在家躺了一天，非常满足',['cat']],['San Diego 看海豹 🦭',['beach']],['Big Bear 雪很厚',['ski','snow']],['citywalk 一整天，步数两万',['city','selfie','milktea']],['猫比我还会享受',['cat']],['转机八小时，机场逛遍了',['airport']],['奶奶非要我再吃一碗',['dinner']],['终于学会了换刃',['ski']],['日落前赶上了',['beach']],['外婆家的院子里堆了个雪人',['snow']],['第一次见到雾凇',['mountain','snow']],['夜市从这头吃到那头',['bbq','milktea']]];
+let feedN=0,feedBuilt=false,poolOrd=null,feedEnd=false;
 function closePops(){feedEl.querySelectorAll('.pop.on').forEach(p=>p.classList.remove('on'))}
 function addPost(d){
   const [nm,col,tx,pics,tm,lk]=d;
@@ -850,13 +912,17 @@ function addPost(d){
   po.appendChild(av);po.appendChild(bd);feedEl.appendChild(po);feedN++;
 }
 function morePosts(k){
-  const r=prng(feedN*131+7);
-  for(let i=0;i<k&&feedN<300;i++){
-    if(feedN<FIXED.length){addPost(FIXED[feedN]);continue}
-    const f=FNAMES[Math.floor(r()*FNAMES.length)],np=r()<0.45?1:3,pics=[];for(let j=0;j<np;j++)pics.push(FSC[Math.floor(r()*FSC.length)]);
-    const likes=[];const nl=Math.floor(r()*4);for(let j=0;j<nl;j++){const q=FNAMES[Math.floor(r()*FNAMES.length)][0];if(likes.indexOf(q)<0&&q!==f[0])likes.push(q)}
-    const day=Math.floor((feedN-FIXED.length)/6);
-    addPost([f[0],f[1],FTXT[Math.floor(r()*FTXT.length)],pics,day===0?'昨天':(day+1)+'天前',likes.join(', ')]);
+  if(!poolOrd){const r0=prng(4242);poolOrd=POOL.map((_,i)=>i);for(let i=poolOrd.length-1;i>0;i--){const j=Math.floor(r0()*(i+1));[poolOrd[i],poolOrd[j]]=[poolOrd[j],poolOrd[i]]}}
+  const r=prng(feedN*131+7);let last='';
+  for(let i=0;i<k;i++){
+    if(feedN<FIXED.length){last=FIXED[feedN][0];addPost(FIXED[feedN]);continue}
+    const q=feedN-FIXED.length;
+    if(q>=POOL.length){if(!feedEnd){feedEnd=true;const e=document.createElement('div');e.className='fend';e.textContent='—— 只展示最近三天的朋友圈 ——';feedEl.appendChild(e)}return}
+    let f;do{f=FNAMES[Math.floor(r()*FNAMES.length)]}while(f[0]===last);last=f[0];
+    const [tx,pics]=POOL[poolOrd[q]];
+    const likes=[];const nl=Math.floor(r()*4);for(let j=0;j<nl;j++){const nm=FNAMES[Math.floor(r()*FNAMES.length)][0];if(likes.indexOf(nm)<0&&nm!==f[0])likes.push(nm)}
+    const day=Math.floor(q/18);
+    addPost([f[0],f[1],tx,pics,day===0?'昨天':(day+1)+'天前',likes.join(', ')]);
   }
 }
 function buildFeed(){
@@ -876,8 +942,15 @@ function showTab(t){
 }
 tabsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showTab(b.dataset.t)});
 listEl.addEventListener('click',e=>{const it=e.target.closest('.it');if(it)openChat(+it.dataset.i)});
-back.addEventListener('click',()=>{cur=null;tabsEl.classList.remove('hide');ttl.textContent='‹';back.classList.add('hide');listEl.classList.remove('hide');msgsEl.classList.add('hide');inp.classList.add('hide');txt.blur();renderList()});
-function pushMsg(chat,who,text){chat.msgs.push([who,text]);chat.time='刚刚';if(cur===chat){addMsg(who,text,!!chat.grp);msgsEl.scrollTop=msgsEl.scrollHeight}}
+back.addEventListener('click',()=>{cur=null;tabsEl.classList.remove('hide');back.classList.add('hide');msgsEl.classList.add('hide');inp.classList.add('hide');txt.blur();showTab('chat')});
+function pushMsg(chat,who,text,notify){chat.msgs.push([who,text]);chat.time='刚刚';chat.seq=++SEQ;
+  if(cur===chat){addMsg(who,text,!!chat.grp);msgsEl.scrollTop=msgsEl.scrollHeight}
+  else{chat.un=(chat.un||0)+1;if(notify)banner(chat)}
+  if(!cur&&!listEl.classList.contains('hide'))renderList();else badges()}
+let ntT=0;const ntEl=$('nt');
+function banner(c){ntEl.dataset.i=CHATS.indexOf(c);ntEl.querySelector('b').textContent=c.name;ntEl.querySelector('span').textContent=preview(c);ntEl.classList.add('on');clearTimeout(ntT);ntT=setTimeout(()=>ntEl.classList.remove('on'),2800)}
+ntEl.addEventListener('click',e=>{e.stopPropagation();ntEl.classList.remove('on');if(dead)return;closePops();txt.blur();openChat(+ntEl.dataset.i)});
+const PUSH=[[6,'fam','妈','你在干嘛呢'],[9,'fam','妈','我们准备吃饭了'],[14,'jie','李昊','下班了，老地方？'],[17,'jie','沈剑红','走'],[21,'val','cxy','开了开了 快来看'],[26,'fat','胖虎','[img:hotpot]'],[29,'fat','胖虎','火锅局，五个人点了十二盘肉'],[33,'hu','Alex','谁来'],[35,'hu','Larry','来了'],[39,'fam','okq','[img:dinner]'],[43,'jie','真萎成','我也来'],[47,'lin','小奶咪','[img:bbq]'],[50,'lin','S.T.J','冲'],[55,'usc','Kevin','[img:tree]'],[58,'usc','Priya','merry xmas guys!!'],[64,'fam','爸','那我们先吃了'],[70,'fat','小鱼','[img:dumpling]'],[76,'jie','沈剑红','[img:hotpot]'],[82,'hu','Lee','神了'],[88,'fam','妈','[img:dinner]']];
 function workReply(chat,v){
   if(/收到/.test(v))['小王','小李','阿Ken','Mia','老周'].forEach((n,i)=>setTimeout(()=>pushMsg(chat,n,'收到'),900+i*650+Math.random()*400));
   else setTimeout(()=>pushMsg(chat,'组长','请不要在工作群发与工作无关的东西'),1400);
@@ -885,7 +958,7 @@ function workReply(chat,v){
 function doSend(){
   const v=txt.value.trim();if(!v||!cur)return;
   cur.msgs.push(['me',v]);sent.push([cur.name,v]);addMsg('me',v,false);txt.value='';msgsEl.scrollTop=msgsEl.scrollHeight;
-  cur.time='刚刚';
+  cur.time='刚刚';cur.seq=++SEQ;
   if(cur.id==='work')workReply(cur,v);
   if(!sentAny&&!CONFIG.testPhone){sentAny=true;battTimers.push(setTimeout(()=>setBatt(1),9000),setTimeout(phoneDies,22000))}
 }
@@ -908,6 +981,7 @@ $('rhint').addEventListener('click',openPhone);
 function openPhone(){
   if(phoneOpen||roomState!=='phone')return;phoneOpen=true;unlockAudio();
   $('rhint').style.opacity=0;renderList();$('phone').classList.add('open');
+  PUSH.forEach(([t,id,w,m])=>battTimers.push(setTimeout(()=>{if(!dead)pushMsg(CHATS.find(c=>c.id===id),w,m,true)},t*1000)));
   if(!CONFIG.testPhone)battTimers.push(setTimeout(()=>setBatt(2),35000),setTimeout(()=>setBatt(1),70000),setTimeout(phoneDies,92000));
 }
 async function goOut(){
