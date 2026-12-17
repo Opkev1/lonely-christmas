@@ -89,7 +89,9 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
 .ph{display:grid;gap:3px;grid-template-columns:repeat(3,minmax(0,4.6em))}
 .ph.one{grid-template-columns:minmax(0,11em)}
 .ph canvas{width:100%;height:auto;display:block}
-.po .mt{font-size:.7em;color:#4c5270;margin-top:.55em}
+.po .mt{font-size:.7em;color:#4c5270;margin-top:.55em;display:flex;justify-content:space-between;align-items:center}
+.lb2{font:inherit;font-size:1.25em;background:#181b28;color:#8a90a8;border:0;padding:.3em .8em;min-height:32px;cursor:pointer}
+.lb2.on{color:#ff6a7a}
 .po .lk{margin-top:.45em;background:#181b28;padding:.35em .6em;font-size:.75em;color:#8fb0e8}
 #off{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .25s}
 </style>
@@ -202,7 +204,9 @@ function loadSong(){
   if(!actx||location.protocol==='file:'||!window.fetch){useEl=true;return}
   fetch(CONFIG.musicUrl).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(ab=>new Promise((res,rej)=>actx.decodeAudioData(ab,res,rej))).then(b=>{buf=b;musicDur=b.duration;if(pendingStart)startBuffer()}).catch(()=>{useEl=true;if(pendingStart)startEl()});
 }
-function unlockAudio(){ensureCtx(true);if(audioEl&&musicOn&&audioEl.paused)audioEl.play().catch(()=>{})}
+let silentEl=null;
+function iosSession(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}if(!silentEl){try{silentEl=new Audio('data:audio/wav;base64,UklGRmQGAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA');silentEl.loop=true;silentEl.setAttribute('playsinline','');const q=silentEl.play();if(q&&q.catch)q.catch(()=>{silentEl=null})}catch(e){silentEl=null}}}
+function unlockAudio(){iosSession();ensureCtx(true);if(audioEl&&musicOn&&audioEl.paused)audioEl.play().catch(()=>{})}
 function ramp(param,to,sec){const t=actx.currentTime;param.cancelScheduledValues(t);param.setValueAtTime(param.value,t);param.linearRampToValueAtTime(to,t+sec)}
 function openUp(){
   if(actx&&muff){ramp(muff.frequency,20000,2.5);ramp(gainN.gain,VOL.loud,2.5)}
@@ -252,7 +256,7 @@ function musicElapsed(){
 function musicProgress(){return Math.min(1,musicElapsed()/musicDur)}
 loadSong();
 if(/MicroMessenger/i.test(navigator.userAgent)){
-  const go=()=>{try{WeixinJSBridge.invoke('getNetworkType',{},()=>{ensureCtx(true);startMusic()})}catch(e){}};
+  const go=()=>{try{WeixinJSBridge.invoke('getNetworkType',{},()=>{iosSession();ensureCtx(true);startMusic()})}catch(e){}};
   if(window.WeixinJSBridge)go();else document.addEventListener('WeixinJSBridgeReady',go,false);
 }
 
@@ -762,7 +766,7 @@ function photo(c,type,sd){
   }
 }
 const FIXED=[
- ['妈','#e8a070','团圆饭，就差你了',['dinner'],'1小时前','爸, okq, 表姐'],
+ ['妈','#e8a070','团圆饭，就差你了',['dinner'],'1小时前','爸, okq'],
  ['李昊','#7fb6e8','落地第一顿火锅，想死了',['hotpot'],'2小时前','沈剑红, 真萎成'],
  ['Kevin','#c84a4a','home for the holidays 🎄',['tree','snow','dinner'],'2小时前','Priya, Sam'],
  ['okq','#e8a070','< (￣︶￣)>',['gifts'],'3小时前','妈'],
@@ -770,11 +774,10 @@ const FIXED=[
  ['小奶咪','#d898c0','冷，但是开心',['snow'],'4小时前','S.T.J, Mark徐帜'],
  ['Priya','#c84a4a','Christmas Eve with the fam ❤️',['tree','selfie'],'5小时前','Kevin'],
  ['沈剑红','#7fb6e8','年年有今日，岁岁有今朝',['selfie','dinner','fireworks'],'5小时前','李昊'],
- ['表姐','#d898c0','小外甥收到礼物了，开心疯了',['gifts','tree'],'6小时前','妈, okq'],
  ['Sam','#c84a4a','merry xmas from the empty lab lol',['lab'],'7小时前',''],
  ['爸','#e8a070','今天包了三百个饺子',['dinner'],'8小时前','妈'],
  ['Mark徐帜','#d898c0','平安夜快乐',['fireworks'],'昨天','吴戊铎, 小奶咪']];
-const FNAMES=[['李昊','#7fb6e8'],['沈剑红','#7fb6e8'],['真萎成','#7fb6e8'],['小奶咪','#d898c0'],['S.T.J','#d898c0'],['Sleeping bob','#d898c0'],['吴戊铎','#d898c0'],['Larry','#e8b830'],['Alex','#e8b830'],['Lee','#e8b830'],['Xingbotian','#e8b830'],['Kevin','#c84a4a'],['Priya','#c84a4a'],['小王','#8ad0a0'],['小李','#8ad0a0'],['阿Ken','#8ad0a0'],['表姐','#d898c0'],['二舅','#e8a070'],['高中同学-小周','#9aa4c0'],['TL','#9aa4c0']];
+const FNAMES=[['李昊','#7fb6e8'],['沈剑红','#7fb6e8'],['真萎成','#7fb6e8'],['小奶咪','#d898c0'],['S.T.J','#d898c0'],['Sleeping bob','#d898c0'],['吴戊铎','#d898c0'],['Larry','#e8b830'],['Alex','#e8b830'],['Lee','#e8b830'],['Xingbotian','#e8b830'],['Kevin','#c84a4a'],['Priya','#c84a4a'],['小王','#8ad0a0'],['小李','#8ad0a0'],['阿Ken','#8ad0a0'],['二舅','#e8a070'],['高中同学-小周','#9aa4c0'],['TL','#9aa4c0']];
 const FTXT=['一家人整整齐齐','回家真好','Merry Christmas!!','终于放假了','Home sweet home 🏠','第一次全家一起过圣诞','火锅yyds','好久没这么热闹了','Secret Santa 抽到了全场最贵的礼物','外面下雪了','年年都像今天就好了','Happy holidays from us 🎄','奶奶做的菜还是那个味道','和老同学们','Family photo time 📸','今晚不睡了','回来的第一天就胖了三斤','又是一年','谢谢你们一直都在','Reunited ❤️','小时候的房间还是老样子','妈妈说我瘦了'];
 const FSC=['dinner','hotpot','tree','snow','airport','fireworks','gifts','selfie'];
 let feedN=0,feedBuilt=false;
@@ -787,9 +790,11 @@ function addPost(d){
   const t1=document.createElement('div');t1.className='tx';t1.textContent=tx;
   const ph=document.createElement('div');ph.className='ph'+(pics.length===1?' one':'');
   pics.forEach((tp,i)=>{const c=document.createElement('canvas');if(pics.length===1){c.width=96;c.height=72}else{c.width=72;c.height=72}photo(c,tp,feedN*5+i+1);ph.appendChild(c)});
-  const mt=document.createElement('div');mt.className='mt';mt.textContent=tm;
+  const mt=document.createElement('div');mt.className='mt';const tsp=document.createElement('span');tsp.textContent=tm;const lb=document.createElement('button');lb.className='lb2';lb.textContent='♡ 赞';mt.appendChild(tsp);mt.appendChild(lb);
   bd.appendChild(n1);bd.appendChild(t1);bd.appendChild(ph);bd.appendChild(mt);
-  if(lk){const l=document.createElement('div');l.className='lk';l.textContent='♡ '+lk;bd.appendChild(l)}
+  const l=document.createElement('div');l.className='lk';bd.appendChild(l);
+  let liked=false;const paint=()=>{const names=(liked?['我']:[]).concat(lk?lk.split(', '):[]);l.textContent='♡ '+names.join(', ');l.style.display=names.length?'':'none';lb.textContent=liked?'♥ 已赞':'♡ 赞';lb.classList.toggle('on',liked)};paint();
+  lb.addEventListener('click',()=>{liked=!liked;paint()});
   po.appendChild(av);po.appendChild(bd);feedEl.appendChild(po);feedN++;
 }
 function morePosts(k){
