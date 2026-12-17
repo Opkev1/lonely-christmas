@@ -44,6 +44,7 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
 #back{background:none;border:0;color:#e8c060;font:inherit;padding:0 .3em 0 0;cursor:pointer;min-height:44px}
 #list,#msgs,#feed{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 .it.pin{background:#1c2030}
+.shk{background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBAcGBgYIBwcICxILCwoKCxYPEA0SGhYbGhkWGRgcICgiHB4mHhgZIzAkJiorLS4tGyIyNTEsNSgsLSz/2wBDAQcICAsJCxULCxUsHRkdLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCz/wAARCABwAHADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD5uooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAoq9aaJqV9bG4trKWWIHbuUcE+g9fwqkysjlXUqwOCCMEUAJRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAHs3wqubDVPCzadKqie0dw2ecqx3K355GfaqHjvwIwuPNAEcxXKP2b2NcH4Q8Qv4a8SW99y0Gdk6D+KM9fxHUe4FfR1zBba3oyrJIstvMnmQzIcjBHBHqKzd4u5a1Vj5Zmhkt5milUo6HBB7UyvV9S00eG9dW5urC3vBHwyTwrIHTrkZHX0rQ1/wCIGhaRbeTa6dYXU8iK4jhtIUVQem47Tj6Crv2JseMUVoa1q39s6gbr7Fa2eRjZbR7FPPU+p96z6YgooooAKKKKACiiigAooooAtabp1zq2qW2n2UZlubqVYokHdmOBX1joem6doegWmhQv5kFnH5SXGPvv1cn2LFiPQGvm74f+INO8Ma7Pql9HI80Vs62uxc7ZG4z7HbuAPvVTxF4z1fxJMRcXLxWoJ2WsbERqPp3Pualq40fTGo+G9M8V6a+k37tZ3sOfst2gyVzztYfxLnnHX0Ir5e8UaJc+HvE19pd35fn2spjcxtuUn1B9CCD+Nei/Dr4kNKtvoesz4lTCWd2x59BG5/QE/Q1B8RfC4k1O7uhHsu7kfauVwX7FvxIP45oWmg3rqeV0UEEEgjBHUUVRIUUUUAFFFFABRRRQAUUUUAFFFFABXqujeJYfFHgXTtM1LVN2u6Ven7Ijo2+S2YDzFL4wfXBP8NeVVLbXMtpcpPC+yRDkH/PUUMDqPGvhybTb0zopMQ+Vh/dwev0rkq7nR/iI2wWGu25utP27A0YzNF6YJPzAdgeccZNVtR0bwvqJkn0rX7ezcn5YLlJFVvU52nb9OR70vUZx9Fb8PgzWL1mXTUt9UKjO2yuY5nP0QHd+lYc8EttO8M8TxSxkq6OpVlPoQehpiGUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAqsysGUkMDkEdRWvqniS71rTLa21GOK5ubYnZfPk3DIf4HbPzqO2eR0zjiseigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/2Q==) center/cover no-repeat !important;color:transparent !important}
 .it{display:flex;gap:.75em;padding:.8em 1em;border-bottom:1px solid #191c2b;cursor:pointer;align-items:center}
 .av{width:2.6em;height:2.6em;flex:none;display:flex;align-items:center;justify-content:center;font-size:.95em;color:#0f1118}
 .it .tx{flex:1;min-width:0}
@@ -90,8 +91,19 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
 .ph.one{grid-template-columns:minmax(0,11em)}
 .ph canvas{width:100%;height:auto;display:block}
 .po .mt{font-size:.7em;color:#4c5270;margin-top:.55em;display:flex;justify-content:space-between;align-items:center}
-.lb2{font:inherit;font-size:1.25em;background:#181b28;color:#8a90a8;border:0;padding:.3em .8em;min-height:32px;cursor:pointer}
-.lb2.on{color:#ff6a7a}
+.po .mt{position:relative}
+.lb2{font:inherit;font-size:1.1em;line-height:1;background:#1e2232;color:#8fb0e8;border:0;padding:.35em .7em;min-height:32px;cursor:pointer;letter-spacing:.1em}
+.pop{position:absolute;right:3.6em;top:50%;transform:translateY(-50%);display:none;background:#4a4e5e}
+.pop.on{display:flex}
+.pop button{font:inherit;font-size:1.25em;color:#fff;background:none;border:0;padding:.5em 1em;min-height:40px;white-space:nowrap;cursor:pointer}
+.pop button+button{border-left:1px solid #6a6e7e}
+.lkbox{margin-top:.45em;background:#181b28}
+.lkbox .lk{margin:0;background:none}
+.cm{padding:.3em .6em;font-size:.8em;color:#c8ccda;border-top:1px solid #22263a}
+.cm b{font-weight:400;color:#8fb0e8}
+.ci{display:flex;gap:.4em;margin-top:.45em}
+.ci input{flex:1;min-width:0;font:inherit;font-size:max(16px,.85em);background:#1b1e2c;color:#eef0f5;border:0;padding:.4em .5em;outline:none}
+.ci button{font:inherit;font-size:.8em;background:#e8c060;color:#1a1408;border:0;padding:0 .9em;min-height:36px}
 .po .lk{margin-top:.45em;background:#181b28;padding:.35em .6em;font-size:.75em;color:#8fb0e8}
 #off{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .25s}
 </style>
@@ -191,22 +203,30 @@ layout();
 /* ---------- audio ---------- */
 let actx=null,muff=null,gainN=null,buf=null,src=null,audioEl=null,useEl=false,pendingStart=false,musicOn=false,started=false,musicStart=0,musicDur=240,fallbackStart=0;
 const VOL={quiet:0.4,loud:1};
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+let gestured=false,ctxPre=false;
 function ensureCtx(resume){
-  if(!actx){try{actx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
-    if(actx){muff=actx.createBiquadFilter();muff.type='lowpass';muff.Q.value=0.7;muff.frequency.value=CONFIG.muffleRoom?700:20000;gainN=actx.createGain();gainN.gain.value=VOL.quiet;muff.connect(gainN);gainN.connect(actx.destination)}}
+  if(!actx){try{actx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}ctxPre=!gestured;
+    if(actx){const st=phase==='street';muff=actx.createBiquadFilter();muff.type='lowpass';muff.Q.value=0.7;muff.frequency.value=(CONFIG.muffleRoom&&!st)?700:20000;gainN=actx.createGain();gainN.gain.value=st?VOL.loud:VOL.quiet;muff.connect(gainN);gainN.connect(actx.destination)}}
   if(resume&&actx&&actx.state==='suspended'){try{actx.resume()}catch(e){}}
 }
-function startBuffer(){pendingStart=false;ensureCtx(true);src=actx.createBufferSource();src.buffer=buf;src.connect(muff);musicStart=actx.currentTime+0.05;src.start(musicStart);started=true}
+function startBuffer(off){off=off||0;pendingStart=false;ensureCtx(true);src=actx.createBufferSource();src.buffer=buf;src.connect(muff);const t=actx.currentTime+0.05;src.start(t,off);musicStart=t-off;started=true}
 function startEl(){pendingStart=false;audioEl=new Audio(CONFIG.musicUrl);audioEl.setAttribute('playsinline','');audioEl.volume=VOL.quiet;audioEl.addEventListener('loadedmetadata',()=>{if(isFinite(audioEl.duration))musicDur=audioEl.duration});const p=audioEl.play();if(p&&p.catch)p.catch(()=>{});started=true}
 function loadSong(){
   if(!CONFIG.musicUrl)return;
-  ensureCtx(false);
-  if(!actx||location.protocol==='file:'||!window.fetch){useEl=true;return}
-  fetch(CONFIG.musicUrl).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(ab=>new Promise((res,rej)=>actx.decodeAudioData(ab,res,rej))).then(b=>{buf=b;musicDur=b.duration;if(pendingStart)startBuffer()}).catch(()=>{useEl=true;if(pendingStart)startEl()});
+  if(location.protocol==='file:'||!window.fetch||!(window.AudioContext||window.webkitAudioContext)){useEl=true;return}
+  const OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+  fetch(CONFIG.musicUrl).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(ab=>new Promise((res,rej)=>{let dc=null;try{dc=OAC?new OAC(2,44100,44100):null}catch(e){dc=null}if(!dc){ensureCtx(false);dc=actx}const q=dc.decodeAudioData(ab,res,rej);if(q&&q.catch)q.catch(rej)})).then(b=>{buf=b;musicDur=b.duration;if(pendingStart)startBuffer()}).catch(()=>{useEl=true;if(pendingStart)startEl()});
 }
 let silentEl=null;
+['touchend','click'].forEach(ev=>document.addEventListener(ev,()=>{if(silentEl&&silentEl.paused)silentEl.play().catch(()=>{})},true));
 function iosSession(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}if(!silentEl){try{silentEl=new Audio('data:audio/wav;base64,UklGRmQGAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA');silentEl.loop=true;silentEl.setAttribute('playsinline','');const q=silentEl.play();if(q&&q.catch)q.catch(()=>{silentEl=null})}catch(e){silentEl=null}}}
-function unlockAudio(){iosSession();ensureCtx(true);if(audioEl&&musicOn&&audioEl.paused)audioEl.play().catch(()=>{})}
+function unlockAudio(){
+  iosSession();
+  if(!gestured){gestured=true;
+    if(actx&&ctxPre){const off=started&&buf&&src?musicElapsed():0,wasPlaying=started&&buf&&src;try{src&&src.stop()}catch(e){}try{actx.close()}catch(e){}actx=null;muff=null;gainN=null;src=null;ensureCtx(true);if(wasPlaying)startBuffer(off)}
+  }
+  ensureCtx(true);if(audioEl&&musicOn&&audioEl.paused)audioEl.play().catch(()=>{})}
 function ramp(param,to,sec){const t=actx.currentTime;param.cancelScheduledValues(t);param.setValueAtTime(param.value,t);param.linearRampToValueAtTime(to,t+sec)}
 function openUp(){
   if(actx&&muff){ramp(muff.frequency,20000,2.5);ramp(gainN.gain,VOL.loud,2.5)}
@@ -568,8 +588,9 @@ async function ending(D){
   fadeOutMusic(D);
   const t0=performance.now(),dur=D*850;
   (function f(){L=Math.max(0,1-(performance.now()-t0)/dur);if(L>0)requestAnimationFrame(f)})();
-  await wait(D*450);
-  await fadeTo(1,D*550);
+  await wait(D*250);
+  await fadeTo(1,D*400);
+  await wait(D*350);
   stopMusic();fireOn=false;
   stage.classList.add('hide');phase='end';
   const ti=$('title');ti.querySelector('.s').textContent='';ti.classList.remove('hide');
@@ -668,20 +689,24 @@ function drawRoom(t){
 $('rhint').addEventListener('click',()=>{});
 /* ---------- phone ---------- */
 const CHATS=[
- {id:'self',pin:1,name:'我',av:'我',col:'#e8c060',time:'昨天',msgs:[['ts','12月20日'],['me','记得交房租'],['ts','12月22日 23:15'],['me','[img:tree]'],['ts','昨天 02:41'],['me','[file:7.m4a|0:47]'],['me','[file:Agreement.pdf|1.2 MB]'],['ts','昨天 18:03'],['me','鸡蛋\n牛奶\n番茄\n沐浴露']]},
+ {id:'self',pin:1,name:'Opkev1',av:'',col:'#e8c060',time:'昨天',msgs:[['ts','12月20日'],['me','记得交房租'],['ts','12月22日 23:15'],['me','[img:tree]'],['ts','昨天 02:41'],['me','[file:7.m4a|0:47]'],['me','[file:Agreement.pdf|1.2 MB]'],['ts','昨天 18:03'],['me','鸡蛋\n牛奶\n番茄\n沐浴露']]},
  {id:'fam',grp:1,name:'相亲相爱一家人',av:'家',col:'#e8a070',time:'19:08',msgs:[['ts','今天 18:41'],['妈','[img:dinner]'],['爸','今年又不回来啊'],['妈','那边冷不冷，多穿点'],['okq','< (￣︶￣)>'],['me','项目忙，过阵子再说'],['ts','今天 19:08'],['妈','好，注意身体']]},
  {id:'jie',grp:1,name:'李昊、真萎成、沈剑红',av:'群',col:'#7fb6e8',time:'昨天',msgs:[['ts','昨天 20:14'],['沈剑红','明天过节出不出来聚聚'],['李昊','不行，我上班，但是晚点可以，真萎成呢'],['沈剑红','问都不用问，包不出来的']]},
  {id:'work',grp:1,name:'项目组',av:'项',col:'#8ad0a0',time:'21:40',msgs:[['ts','今天 21:40'],['组长','@所有人 明早 9 点对一下方案'],['小王','收到'],['小李','收到'],['阿Ken','收到']]},
  {id:'tl',name:'TL',av:'T',col:'#9aa4c0',time:'12月21日',msgs:[['ts','12月21日 21:30'],['TL','什么时候回来'],['me','今年应该不回了'],['TL','什么时候回来带你骑马'],['me','ok']]},
  {id:'lin',grp:1,name:'于无声处听惊雷',av:'雷',col:'#d898c0',time:'22:31',msgs:[['ts','今天 21:56'],['小奶咪','买了否冷'],['S.T.J','小奶咪你扎啤吧'],['Sleeping bob','有没有人打洲'],['Mark徐帜','来'],['ts','今天 22:31'],['小奶咪','[voice:26]'],['吴戊铎','想回到喆个时候']]},
  {id:'usc',grp:1,name:'USC Games',av:'U',col:'#c84a4a',time:'昨天',msgs:[['ts','12月19日 17:02'],['Admin','Reminder: the lab is closed Dec 20 – Jan 4. Have a great break everyone!'],['Kevin','flying home tomorrow lol'],['Priya','same, see y\'all in Jan'],['Sam','anyone still in LA over break? wanna playtest my build'],['ts','12月20日 11:40'],['Kevin','landed'],['ts','昨天 23:08'],['Sam','guess it\'s just me then haha']]},
+ {id:'family2',grp:1,name:'老家亲戚群（89）',av:'亲',col:'#e8a070',time:'21:15',msgs:[['ts','今天 20:02'],['三姑','[img:dinner]'],['二舅','今年人最齐的一次'],['三姑','就差在美国那个了'],['大伯','[img:hotpot]'],['二舅','明年一定要回来啊']]},
+ {id:'val',grp:1,name:'Valorant 五排',av:'V',col:'#e05a5a',time:'22:58',msgs:[['ts','今天 22:10'],['zmjjkk','今晚打不打'],['阿泽','回国了 延迟三百'],['大头','在我奶奶家 没电脑'],['zmjjkk','……'],['zmjjkk','那我自己排了'],['ts','今天 22:58'],['cxy','k神开播了']]},
+ {id:'rent',grp:1,name:'USC 租房转租互助',av:'租',col:'#8aa0c8',time:'18:22',msgs:[['ts','今天 17:50'],['Amy','寒假转租一个月，Figueroa 附近，有意私聊'],['小陈','求问今天超市几点关门'],['Ryan','好像五点就关了'],['小陈','完了']]},
+ {id:'gym',grp:1,name:'早起健身打卡',av:'健',col:'#6ac890',time:'昨天',msgs:[['ts','昨天 07:02'],['Coach Leo','今天也要打卡哦 💪'],['ts','昨天 21:40'],['Coach Leo','节日快乐，明天放假一天！']]},
  {id:'hu',grp:1,name:'黑虎阿福和6个公主',av:'虎',col:'#e8b830',time:'20:47',msgs:[['ts','今天 20:41'],['Larry','有没有战斗'],['Jackie','吃饭'],['Alex','你不是刚吃过么'],['Jackie','困了'],['Xingbotian','神了'],['Lee','神了'],['Larry','神了']]},
 ];
 const sent=[];
 let sentAny=false,phoneOpen=false,batt=3,battTimers=[];
 const listEl=$('list'),msgsEl=$('msgs'),inp=$('inp'),txt=$('txt'),back=$('back'),ttl=$('ttl');
 function preview(c){const l=c.msgs.filter(m=>m[0]!=='ts').slice(-1)[0];if(!l)return '';let s=l[1].replace(/\n/g,' ');if(s.startsWith('[img'))s='[图片]';if(s.startsWith('[voice'))s='[语音]';if(s.startsWith('[file:'))s='[文件] '+s.slice(6,-1).split('|')[0];return c.grp&&l[0]!=='me'?l[0]+'：'+s:s}
-function renderList(){listEl.innerHTML=CHATS.map((c,i)=>'<div class="it'+(c.pin?' pin':'')+'" data-i="'+i+'"><div class="av" style="background:'+c.col+'">'+c.av+'</div><div class="tx"><div class="nm"><span>'+c.name+'</span><i>'+c.time+'</i></div><div class="pv"></div></div></div>').join('');
+function renderList(){listEl.innerHTML=CHATS.map((c,i)=>'<div class="it'+(c.pin?' pin':'')+'" data-i="'+i+'"><div class="av'+(c.id==='self'?' shk':'')+'" style="background:'+c.col+'">'+c.av+'</div><div class="tx"><div class="nm"><span>'+c.name+'</span><i>'+c.time+'</i></div><div class="pv"></div></div></div>').join('');
   listEl.querySelectorAll('.pv').forEach((d,i)=>d.textContent=preview(CHATS[i]))}
 function avCol(n,c){return n==='me'?'#3c4a66':c.col}
 let cur=null;
@@ -695,7 +720,7 @@ function openChat(i){
 function addMsg(who,text,grp){
   if(who==='ts'){const d=document.createElement('div');d.className='ts';d.textContent=text;msgsEl.appendChild(d);return}
   const me=who==='me';const row=document.createElement('div');row.className='m'+(me?' me':'');
-  const av=document.createElement('div');av.className='av';av.style.background=me?'#3c4a66':cur.col;av.style.color=me?'#eef0f5':'#0f1118';av.textContent=me?'我':(who==='妈'||who==='爸'||who==='小姨'||grp?who[0]:cur.av);
+  const av=document.createElement('div');av.className='av'+(me?' shk':'');av.style.background=me?'#3c4a66':cur.col;av.style.color=me?'#eef0f5':'#0f1118';av.textContent=me?'':(who==='妈'||who==='爸'||who==='小姨'||grp?who[0]:cur.av);
   const w=document.createElement('div');w.className='w';
   if(grp&&!me){const n=document.createElement('div');n.className='who';n.textContent=who;w.appendChild(n)}
   if(text.startsWith('[img:')){const c=document.createElement('canvas');c.width=48;c.height=36;pic(c.getContext('2d'),text.slice(5,-1));w.appendChild(c)}
@@ -713,7 +738,7 @@ function pic(x,k){
 const feedEl=$('feed'),tabsEl=$('tabs');
 function prng(sd){return ()=>(sd=(sd*16807)%2147483647)/2147483647}
 function fig(x,r,cx,by,h,opt){
-  opt=opt||{};const tn=TONES[Math.floor(r()*TONES.length)];
+  opt=opt||{};const tn=opt.tone||TONES[Math.floor(r()*TONES.length)];
   const hair=opt.hair||['#1e1e28','#3a2418','#6b3f22','#c89060','#e8c870','#9a9aa0'][Math.floor(r()*6)];
   const coat=opt.coat||['#c8343c','#2f8a4a','#3a78c8','#e07a28','#e88aa8','#7a5ab0','#e8b830','#f0f0f0','#2a9a9a'][Math.floor(r()*9)];
   const hw=Math.max(2,Math.round(h*0.2)),bodyH=Math.round(h*0.5),top=by-bodyH-hw*2;
@@ -758,6 +783,21 @@ function photo(c,type,sd){
   }else if(type==='selfie'){
     x.fillStyle='#2a2238';x.fillRect(0,0,W,H);lights(x,r,W,H*0.5,40);
     const n=3+Math.floor(r()*2);for(let i=0;i<n;i++)fig(x,r,Math.round(W*(i+0.6)/(n+0.2)),H+Math.round(H*0.22),Math.round(H*1.05),{hat:r()<0.5});
+  }else if(type==='thumbs'){
+    x.fillStyle='#3a2a44';x.fillRect(0,0,W,H);lights(x,r,W,H,50);
+    const sk='#f0c4a2',sd='#c99474',hr='#1e1e28',ct='#e88aa8';
+    const fx=Math.round(W*0.18),fy=Math.round(H*0.2),fw=Math.round(W*0.4),fh=Math.round(H*0.52);
+    x.fillStyle=ct;x.fillRect(fx-6,fy+fh+2,fw+12,H);
+    x.fillStyle=sk;x.fillRect(fx,fy,fw,fh);x.fillRect(fx+Math.round(fw*0.35),fy+fh,Math.round(fw*0.3),4);
+    x.fillStyle=hr;x.fillRect(fx-2,fy-5,fw+4,9);x.fillRect(fx-2,fy-5,4,Math.round(fh*0.55));x.fillRect(fx+fw-2,fy-5,4,Math.round(fh*0.55));x.fillRect(fx+4,fy+4,Math.round(fw*0.45),3);
+    const ey=fy+Math.round(fh*0.42);x.fillStyle='#2a2a36';x.fillRect(fx+Math.round(fw*0.25),ey,3,2);x.fillRect(fx+Math.round(fw*0.65),ey,3,2);
+    x.fillStyle='#e88a8a';x.fillRect(fx+Math.round(fw*0.15),ey+5,4,2);x.fillRect(fx+Math.round(fw*0.72),ey+5,4,2);
+    const my=fy+Math.round(fh*0.72),mx=fx+Math.round(fw*0.35),mw=Math.round(fw*0.3);x.fillStyle='#8a3040';x.fillRect(mx,my,mw,2);x.fillRect(mx-1,my-1,1,1);x.fillRect(mx+mw,my-1,1,1);x.fillStyle='#ffffff';x.fillRect(mx+1,my,mw-2,1);
+    const hx=Math.round(W*0.66),hy=Math.round(H*0.46);
+    x.fillStyle=ct;x.fillRect(hx+1,hy+16,14,H);
+    x.fillStyle=sk;x.fillRect(hx,hy+4,16,13);x.fillRect(hx+3,hy-10,7,15);
+    x.fillStyle=sd;x.fillRect(hx,hy+8,16,1);x.fillRect(hx,hy+12,16,1);x.fillRect(hx+10,hy-10,1,14);x.fillRect(hx,hy+4,1,13);
+    x.fillStyle='#ffe0d0';x.fillRect(hx+4,hy-9,4,3);
   }else if(type==='lab'){
     x.fillStyle='#2a3040';x.fillRect(0,0,W,H);x.fillStyle='#1a1e2a';x.fillRect(0,Math.round(H*0.7),W,H);
     for(let i=0;i<3;i++){const mx=8+i*Math.round(W/3);x.fillStyle='#14161e';x.fillRect(mx,Math.round(H*0.36),18,13);x.fillStyle=i===1?'#4a7ac8':'#20242e';x.fillRect(mx+1,Math.round(H*0.36)+1,16,11);x.fillStyle='#14161e';x.fillRect(mx+8,Math.round(H*0.36)+13,2,4);x.fillStyle='#3a3e4a';x.fillRect(mx+4,Math.round(H*0.74),10,3);x.fillRect(mx+8,Math.round(H*0.74)+3,2,6)}
@@ -768,6 +808,7 @@ function photo(c,type,sd){
 const FIXED=[
  ['妈','#e8a070','团圆饭，就差你了',['dinner'],'1小时前','爸, okq'],
  ['李昊','#7fb6e8','落地第一顿火锅，想死了',['hotpot'],'2小时前','沈剑红, 真萎成'],
+ ['小奶咪','#d898c0','小米年度总结',['thumbs'],'2小时前','S.T.J, 吴戊铎'],
  ['Kevin','#c84a4a','home for the holidays 🎄',['tree','snow','dinner'],'2小时前','Priya, Sam'],
  ['okq','#e8a070','< (￣︶￣)>',['gifts'],'3小时前','妈'],
  ['Jackie','#e8b830','吃饭',['hotpot','dinner'],'3小时前','Larry, Alex, Lee, Xingbotian'],
@@ -781,6 +822,7 @@ const FNAMES=[['李昊','#7fb6e8'],['沈剑红','#7fb6e8'],['真萎成','#7fb6e8
 const FTXT=['一家人整整齐齐','回家真好','Merry Christmas!!','终于放假了','Home sweet home 🏠','第一次全家一起过圣诞','火锅yyds','好久没这么热闹了','Secret Santa 抽到了全场最贵的礼物','外面下雪了','年年都像今天就好了','Happy holidays from us 🎄','奶奶做的菜还是那个味道','和老同学们','Family photo time 📸','今晚不睡了','回来的第一天就胖了三斤','又是一年','谢谢你们一直都在','Reunited ❤️','小时候的房间还是老样子','妈妈说我瘦了'];
 const FSC=['dinner','hotpot','tree','snow','airport','fireworks','gifts','selfie'];
 let feedN=0,feedBuilt=false;
+function closePops(){feedEl.querySelectorAll('.pop.on').forEach(p=>p.classList.remove('on'))}
 function addPost(d){
   const [nm,col,tx,pics,tm,lk]=d;
   const po=document.createElement('div');po.className='po';
@@ -790,11 +832,19 @@ function addPost(d){
   const t1=document.createElement('div');t1.className='tx';t1.textContent=tx;
   const ph=document.createElement('div');ph.className='ph'+(pics.length===1?' one':'');
   pics.forEach((tp,i)=>{const c=document.createElement('canvas');if(pics.length===1){c.width=96;c.height=72}else{c.width=72;c.height=72}photo(c,tp,feedN*5+i+1);ph.appendChild(c)});
-  const mt=document.createElement('div');mt.className='mt';const tsp=document.createElement('span');tsp.textContent=tm;const lb=document.createElement('button');lb.className='lb2';lb.textContent='♡ 赞';mt.appendChild(tsp);mt.appendChild(lb);
+  const mt=document.createElement('div');mt.className='mt';const tsp=document.createElement('span');tsp.textContent=tm;
+  const lb=document.createElement('button');lb.className='lb2';lb.setAttribute('aria-label','赞和评论');lb.textContent='••';
+  const pop=document.createElement('div');pop.className='pop';const bL=document.createElement('button');const bC=document.createElement('button');bC.textContent='评论';pop.appendChild(bL);pop.appendChild(bC);
+  mt.appendChild(tsp);mt.appendChild(pop);mt.appendChild(lb);
   bd.appendChild(n1);bd.appendChild(t1);bd.appendChild(ph);bd.appendChild(mt);
-  const l=document.createElement('div');l.className='lk';bd.appendChild(l);
-  let liked=false;const paint=()=>{const names=(liked?['我']:[]).concat(lk?lk.split(', '):[]);l.textContent='♡ '+names.join(', ');l.style.display=names.length?'':'none';lb.textContent=liked?'♥ 已赞':'♡ 赞';lb.classList.toggle('on',liked)};paint();
-  lb.addEventListener('click',()=>{liked=!liked;paint()});
+  const box=document.createElement('div');box.className='lkbox';const l=document.createElement('div');l.className='lk';const cms=document.createElement('div');box.appendChild(l);box.appendChild(cms);bd.appendChild(box);
+  let liked=false,ncm=0;const paint=()=>{const names=(lk?lk.split(', '):[]).concat(liked?['Opkev1']:[]);l.textContent='♡ '+names.join(', ');l.style.display=names.length?'':'none';box.style.display=(names.length||ncm)?'':'none';bL.textContent=liked?'♥ 取消':'♡ 赞'};paint();
+  lb.addEventListener('click',e=>{e.stopPropagation();const open=pop.classList.contains('on');closePops();if(!open)pop.classList.add('on')});
+  bL.addEventListener('click',e=>{e.stopPropagation();liked=!liked;paint();closePops()});
+  bC.addEventListener('click',e=>{e.stopPropagation();closePops();if(bd.querySelector('.ci'))return;
+    const ci=document.createElement('div');ci.className='ci';const inp2=document.createElement('input');inp2.placeholder='评论';inp2.maxLength=60;const sb=document.createElement('button');sb.textContent='发送';ci.appendChild(inp2);ci.appendChild(sb);bd.appendChild(ci);inp2.focus();
+    const go=()=>{const v=inp2.value.trim();if(!v)return;const c=document.createElement('div');c.className='cm';const n=document.createElement('b');n.textContent='Opkev1';c.appendChild(n);c.appendChild(document.createTextNode('：'+v));cms.appendChild(c);ncm++;paint();ci.remove()};
+    sb.addEventListener('click',go);inp2.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();go()}})});
   po.appendChild(av);po.appendChild(bd);feedEl.appendChild(po);feedN++;
 }
 function morePosts(k){
@@ -812,10 +862,11 @@ function buildFeed(){
   const cv=document.createElement('div');cv.className='cv';const c=document.createElement('canvas');c.width=128;c.height=56;
   const x=c.getContext('2d'),r=prng(99);x.fillStyle='#0b1030';x.fillRect(0,0,128,56);x.fillStyle='#e8ecf6';for(let i=0;i<30;i++)x.fillRect(Math.floor(r()*128),Math.floor(r()*30),1,1);
   for(let bx=0;bx<128;){const w=8+Math.floor(r()*14),h=14+Math.floor(r()*30);x.fillStyle='#151b3a';x.fillRect(bx,56-h,w,h);for(let y=56-h+2;y<54;y+=3)for(let xx=bx+1;xx<bx+w-1;xx+=2)if(r()<0.4){x.fillStyle=r()<0.7?'#e8c060':'#7fb6e8';x.fillRect(xx,y,1,1)}bx+=w+1}
-  cv.appendChild(c);const me=document.createElement('div');me.className='me';const sp=document.createElement('span');sp.textContent='我';const av=document.createElement('div');av.className='av';av.textContent='我';me.appendChild(sp);me.appendChild(av);cv.appendChild(me);feedEl.appendChild(cv);
+  cv.appendChild(c);const me=document.createElement('div');me.className='me';const sp=document.createElement('span');sp.textContent='Opkev1';const av=document.createElement('div');av.className='av shk';av.textContent='';me.appendChild(sp);me.appendChild(av);cv.appendChild(me);feedEl.appendChild(cv);
   morePosts(10);
 }
-feedEl.addEventListener('scroll',()=>{if(feedEl.scrollTop+feedEl.clientHeight>feedEl.scrollHeight-300)morePosts(6)});
+feedEl.addEventListener('click',closePops);
+feedEl.addEventListener('scroll',()=>{closePops();if(feedEl.scrollTop+feedEl.clientHeight>feedEl.scrollHeight-300)morePosts(6)});
 function showTab(t){
   tabsEl.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   if(t==='feed'){buildFeed();listEl.classList.add('hide');feedEl.classList.remove('hide');ttl.textContent='朋友圈'}
@@ -824,10 +875,16 @@ function showTab(t){
 tabsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showTab(b.dataset.t)});
 listEl.addEventListener('click',e=>{const it=e.target.closest('.it');if(it)openChat(+it.dataset.i)});
 back.addEventListener('click',()=>{cur=null;tabsEl.classList.remove('hide');ttl.textContent='‹';back.classList.add('hide');listEl.classList.remove('hide');msgsEl.classList.add('hide');inp.classList.add('hide');txt.blur();renderList()});
+function pushMsg(chat,who,text){chat.msgs.push([who,text]);chat.time='刚刚';if(cur===chat){addMsg(who,text,!!chat.grp);msgsEl.scrollTop=msgsEl.scrollHeight}}
+function workReply(chat,v){
+  if(/收到/.test(v))['小王','小李','阿Ken','Mia','老周'].forEach((n,i)=>setTimeout(()=>pushMsg(chat,n,'收到'),900+i*650+Math.random()*400));
+  else setTimeout(()=>pushMsg(chat,'组长','请不要在工作群发与工作无关的东西'),1400);
+}
 function doSend(){
   const v=txt.value.trim();if(!v||!cur)return;
   cur.msgs.push(['me',v]);sent.push([cur.name,v]);addMsg('me',v,false);txt.value='';msgsEl.scrollTop=msgsEl.scrollHeight;
   cur.time='刚刚';
+  if(cur.id==='work')workReply(cur,v);
   if(!sentAny){sentAny=true;battTimers.push(setTimeout(()=>setBatt(1),9000),setTimeout(phoneDies,22000))}
 }
 $('send').addEventListener('click',doSend);
