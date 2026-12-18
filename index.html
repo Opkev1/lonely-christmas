@@ -141,6 +141,9 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
 
 <style>
 #stage{background:#0d1126;touch-action:none}
+#skb{position:fixed;right:8px;bottom:8px;z-index:60;display:none;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+#skb button{font:inherit;font-size:13px;background:#000a;color:#fff;border:1px solid #fff4;border-radius:6px;padding:6px 9px;min-height:34px;cursor:pointer}
+#skb span{font-size:12px;color:#fffc;background:#000a;padding:4px 7px;border-radius:6px}
 #fsb{position:fixed;left:50%;transform:translateX(-50%);display:none;align-items:center;gap:8px;z-index:30;background:#1b1b1b;color:#eef0f5;border:1px solid #4a4a4a;border-radius:999px;padding:10px 22px;font:inherit;font-size:16px;font-weight:600;cursor:pointer;min-height:44px}
 #fsb.on{display:flex}
 #fsx{position:fixed;left:10px;bottom:10px;display:none;z-index:30;width:40px;height:40px;border-radius:50%;background:#0008;color:#fff;border:0;font-size:18px;transform:rotate(90deg);cursor:pointer}
@@ -177,6 +180,8 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
 const CONFIG={
   musicUrl:'song.mp3',
   testPhone:false,
+  skipRoom:true,
+  seekBar:true,   /* 测试用：街上右下角显示快进/后退按钮；正式上线改回 false */   /* 测试用：true = 跳过房间，耳机定格后直接上街；正式上线改回 false */
   muffleRoom:true,
   voiceText:'多想要向过去告别，当季节不停更迭，oh, 却永远少一点坚决，在这寂寞的季节。',
   /* p = 玩家（白发），a = 长椅上的人。第一次坐下播 dialogue，之后每次再坐回去播 more 里的下一段 */
@@ -207,7 +212,11 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const portrait=$('portrait'),stage=$('stage'),room=$('room'),rg=room.getContext('2d'),gc=$('game'),g=gc.getContext('2d');
 let PW=360,PH=640,RH=320,SW=640,SH=360,LW=320,rot=false,U=2;
 const LH=240,OY=60;
-let fsRot=false;const fsb=document.createElement('button'),fsx=document.createElement('button');
+let fsRot=false;
+const skb=document.createElement('div');skb.id='skb';
+if(CONFIG.seekBar){[['-30',-30],['-10',-10],['+10',10],['+30',30],['+60',60]].forEach(([l,d])=>{const b=document.createElement('button');b.textContent=l+'s';b.addEventListener('click',e=>{e.stopPropagation();if(phase==='street'&&!ended)seekMusic(musicElapsed()+d)});skb.appendChild(b)});
+  const tm=document.createElement('span');tm.id='skt';skb.appendChild(tm);setInterval(()=>{const e=musicElapsed(),f=v=>Math.floor(v/60)+':'+String(Math.floor(v%60)).padStart(2,'0');tm.textContent=f(e)+' / '+f(musicDur);skb.style.display=phase==='street'&&!ended?'flex':'none'},250);
+  ['pointerdown','touchstart'].forEach(t=>skb.addEventListener(t,e=>e.stopPropagation()));document.body.appendChild(skb)}const fsb=document.createElement('button'),fsx=document.createElement('button');
 fsb.id='fsb';fsb.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="9" height="15" rx="2"/><path d="M15 4a6 6 0 0 1 6 6M19 9l2 1 1-2"/></svg>全屏观看';
 fsx.id='fsx';fsx.setAttribute('aria-label','退出全屏');fsx.textContent='✕';
 document.body.appendChild(fsb);document.body.appendChild(fsx);
@@ -226,7 +235,7 @@ function layout(){
   const rt=Math.round(h*0.2+w*144/256);$('rhint').style.top=(rt+Math.round(w*0.08))+'px';
   const por=ih>iw;if(!por)fsRot=false;rot=por&&fsRot;
   if(rot){SW=ih;SH=iw;tf='translate('+iw+'px,0) rotate(90deg)';LW=Math.max(320,Math.min(600,Math.round(LH*SW/SH)));U=SH/LH}
-  else if(por){SW=iw;LW=Math.max(320,Math.min(600,Math.round(LH*ih/iw)));U=SW/LW;SH=Math.round(LH*U);const top=Math.round((ih-SH)/2);tf='translate(0px,'+top+'px)';fsb.style.top=(top+SH+22)+'px'}
+  else if(por){SW=iw;LW=Math.max(320,Math.min(600,Math.round(LH*ih/iw)));U=SW/LW;SH=Math.round(LH*U);const top=Math.round((ih-SH)*0.35);tf='translate(0px,'+top+'px)';fsb.style.top=(top+SH+22)+'px'}
   else{SW=iw;SH=ih;LW=Math.max(320,Math.min(600,Math.round(LH*SW/SH)));U=SH/LH;tf='none'}
   document.body.style.background=(phase==='street'&&por)?'#1b1b1b':'';
 
@@ -277,6 +286,7 @@ function fadeOutMusic(sec){
   if(actx&&gainN)ramp(gainN.gain,0.0001,sec);
   if(audioEl){const st=audioEl.volume/(sec*10);const iv=setInterval(()=>{audioEl.volume=Math.max(0,audioEl.volume-st);if(audioEl.volume<=0)clearInterval(iv)},100)}
 }
+function seekMusic(t){t=Math.max(0,Math.min(musicDur-0.5,t));if(audioEl){audioEl.currentTime=t;return}if(buf&&actx){try{src&&src.stop()}catch(e){}startBuffer(t)}}
 function stopMusic(){try{src&&src.stop()}catch(e){}if(audioEl)audioEl.pause()}
 const NOTE={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 const freq=n=>440*Math.pow(2,(NOTE[n[0]]+(+n[1]+1)*12-69)/12);
@@ -1049,7 +1059,9 @@ $('title').addEventListener('click',async function first(){
   unlockAudio();
   if(CONFIG.musicUrl&&!buf){try{primed=new Audio(CONFIG.musicUrl);primed.setAttribute('playsinline','');primed.muted=true;const q=primed.play();if(q&&q.then)q.then(()=>{if(!audioEl){primed.pause();primed.currentTime=0}}).catch(()=>{})}catch(e){}}
   await headphones();
-  startMusic();startPhoneClock();
+  startMusic();
+  if(CONFIG.skipRoom){await fadeTo(1,1400);$('title').classList.add('hide');canGo=true;goOut();return}
+  startPhoneClock();
   await wait(2400);
   phase='room';const ti=$('title');ti.classList.add('hide');portrait.classList.remove('hide');layout();
   fade.style.opacity=1;await wait(50);await fadeTo(0,2200);
