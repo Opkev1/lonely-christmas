@@ -141,7 +141,7 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
 
 <style>
 #stage{background:#0d1126;touch-action:none}
-#skb{position:fixed;right:8px;bottom:8px;z-index:60;display:none;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+#skb{position:absolute;right:8px;bottom:8px;z-index:60;display:none;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
 #skb button{font:inherit;font-size:13px;background:#000a;color:#fff;border:1px solid #fff4;border-radius:6px;padding:6px 9px;min-height:34px;cursor:pointer}
 #skb span{font-size:12px;color:#fffc;background:#000a;padding:4px 7px;border-radius:6px}
 #fsb{position:fixed;left:50%;transform:translateX(-50%);display:none;align-items:center;gap:8px;z-index:30;background:#1b1b1b;color:#eef0f5;border:1px solid #4a4a4a;border-radius:999px;padding:10px 22px;font:inherit;font-size:16px;font-weight:600;cursor:pointer;min-height:44px}
@@ -186,18 +186,23 @@ const CONFIG={
   voiceText:'多想要向过去告别，当季节不停更迭，oh, 却永远少一点坚决，在这寂寞的季节。',
   /* p = 玩家（白发），a = 长椅上的人。第一次坐下播 dialogue，之后每次再坐回去播 more 里的下一段 */
   dialogue:[
-    ['p','你怎么一个人在这'],
-    ['a','我家人都不在这边，你呢'],
-    ['p','下午忙完项目睡着了，出来走走'],
-    ['a','真好啊，节日的气息，要是有朋友一起就更好了'],
-    ['p','是啊']
+    ['p','Why you here alone?'],
+    ['a','All my friends went back to China.'],
+    ['p','Are you Chinese?'],
+    ['a','是啊'],
+    ['p','今天真冷，往年洛杉矶都没有这么冷'],
+    ['a','你吃了么'],
+    ['p','还没，下午忙完睡着了'],
+    ['a','你听过这首歌么'],
+    ['p','听过，挺好听的'],
+    ['a','你在 USC 读书么'],
+    ['p','对的']
   ],
   more:[
-    [['a','这首歌你听过吗'],['p','听过'],['a','每年这个时候都会听']],
-    [['p','你一般圣诞都干嘛'],['a','往年跟室友过，今年他们都回去了'],['p','我也是']],
-    [['a','快零点了'],['p','嗯']]
+    [['a','想家么'],['p','想']]
   ],
-  late:[['p','你怎么一个人在这'],['a','快零点了，一起倒数吧']],
+  near:[],
+  late:[['p','Why you here alone?'],['a','All my friends went back to China.']],
   midnight:[['a','圣诞快乐'],['p','圣诞快乐']]
 };
 const QUICK=location.hash==='#quick';
@@ -216,7 +221,7 @@ let fsRot=false;
 const skb=document.createElement('div');skb.id='skb';
 if(CONFIG.seekBar){[['-30',-30],['-10',-10],['+10',10],['+30',30],['+60',60]].forEach(([l,d])=>{const b=document.createElement('button');b.textContent=l+'s';b.addEventListener('click',e=>{e.stopPropagation();if(phase==='street'&&!ended)seekMusic(musicElapsed()+d)});skb.appendChild(b)});
   const tm=document.createElement('span');tm.id='skt';skb.appendChild(tm);setInterval(()=>{const e=musicElapsed(),f=v=>Math.floor(v/60)+':'+String(Math.floor(v%60)).padStart(2,'0');tm.textContent=f(e)+' / '+f(musicDur);skb.style.display=phase==='street'&&!ended?'flex':'none'},250);
-  ['pointerdown','touchstart'].forEach(t=>skb.addEventListener(t,e=>e.stopPropagation()));document.body.appendChild(skb)}const fsb=document.createElement('button'),fsx=document.createElement('button');
+  ['pointerdown','touchstart'].forEach(t=>skb.addEventListener(t,e=>e.stopPropagation()));stage.appendChild(skb)}const fsb=document.createElement('button'),fsx=document.createElement('button');
 fsb.id='fsb';fsb.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="9" height="15" rx="2"/><path d="M15 4a6 6 0 0 1 6 6M19 9l2 1 1-2"/></svg>全屏观看';
 fsx.id='fsx';fsx.setAttribute('aria-label','退出全屏');fsx.textContent='✕';
 document.body.appendChild(fsb);document.body.appendChild(fsx);
@@ -233,11 +238,12 @@ function layout(){
   Object.assign(portrait.style,{width:w+'px',height:h+'px',transform:tf,fontSize:(w/24)+'px'});
   room.width=256;room.height=144;
   const rt=Math.round(h*0.2+w*144/256);$('rhint').style.top=(rt+Math.round(w*0.08))+'px';
-  const por=ih>iw;if(!por)fsRot=false;rot=por&&fsRot;
+  const por=ih>iw;rot=por;
   if(rot){SW=ih;SH=iw;tf='translate('+iw+'px,0) rotate(90deg)';LW=Math.max(320,Math.min(600,Math.round(LH*SW/SH)));U=SH/LH}
   else if(por){SW=iw;LW=Math.max(320,Math.min(600,Math.round(LH*ih/iw)));U=SW/LW;SH=Math.round(LH*U);const top=Math.round((ih-SH)*0.35);tf='translate(0px,'+top+'px)';fsb.style.top=(top+SH+22)+'px'}
   else{SW=iw;SH=ih;LW=Math.max(320,Math.min(600,Math.round(LH*SW/SH)));U=SH/LH;tf='none'}
-  document.body.style.background=(phase==='street'&&por)?'#1b1b1b':'';
+  document.body.style.background='';
+  const ti=$('title');if(phase==='end'&&por)Object.assign(ti.style,{inset:'auto',left:'0',top:'0',width:ih+'px',height:iw+'px',transformOrigin:'0 0',transform:'translate('+iw+'px,0) rotate(90deg)'});else Object.assign(ti.style,{inset:'',left:'',top:'',width:'',height:'',transformOrigin:'',transform:''});
 
   gc.width=LW;gc.height=LH;
   Object.assign(stage.style,{width:SW+'px',height:SH+'px',transform:tf});
@@ -556,13 +562,14 @@ function placeDOM(){
 }
 
 function update(dt,t){
-  const p=musicProgress(),el=musicElapsed(),Rm=musicDur-el,toMid=Rm-10;
+  const p=musicProgress(),el=musicElapsed(),Rm=musicDur-el,toMid=Rm-8;
   $('clock').textContent=toMid<=0?'00:00':'23:'+String(Math.max(0,59-Math.floor((toMid-0.001)/60))).padStart(2,'0');
   if(started&&!ended){
     const n=Math.ceil(toMid);
     if(n>=1&&n<=15&&n!==lastCd){lastCd=n;shout([String(n)],800)}
     if(toMid<=0&&!fireOn){fireOn=true;shout(['Merry Christmas!!','¡Feliz Navidad!','메리 크리스마스!','圣诞快乐！','Woooo!'],2800);
       if(player.sit&&!midSaid){midSaid=true;clearTimeout(lineTO);clearTimeout(chapTO);clearBub(player);clearBub(author);dlgLines=CONFIG.midnight.slice();dlgI=-1;setTimeout(nextLine,900)}}
+    if(CONFIG.near.length&&player.sit&&dlgI<0&&!nearSaid&&!midSaid&&Rm<38&&Rm>26){nearSaid=true;clearTimeout(chapTO);dlgLines=CONFIG.near.slice();nextLine()}
     if(Rm<=5)ending(Math.max(0.5,Rm));
   }
   if(fireOn){fwT-=dt;if(fwT<=0){fwT=0.45+Math.random()*0.6;burst()}}
@@ -615,7 +622,7 @@ function talkAgain(){if(meet===1||dlgI>=0||ended)return;
   const R=musicDur-musicElapsed();
   if(chap<CONFIG.more.length&&R>14){dlgLines=CONFIG.more[chap++];dlgI=-1;nextLine()}
   else bubble(author,'……',1800,'dots');}
-let chap=0,midSaid=false,chapTO=null;
+let chap=0,midSaid=false,chapTO=null,nearSaid=false;
 async function startMeet(){
   meet=1;player.face=1;
   if(!found){bubble(author,'……',1800,'dots');await wait(2200)}else await wait(300);
@@ -623,7 +630,7 @@ async function startMeet(){
   camT=BX+18-LW/2;
   await wait(900);
   const rem=musicDur-musicElapsed();
-  if(!found){found=true;dlgLines=rem<=26?CONFIG.late.slice():rem<45?[CONFIG.dialogue[0],CONFIG.dialogue[1],CONFIG.dialogue[CONFIG.dialogue.length-1]]:CONFIG.dialogue.slice();dlgI=-1;nextLine()}
+  if(!found){found=true;dlgLines=rem<=26?CONFIG.late.slice():rem<50?CONFIG.dialogue.slice(0,4):CONFIG.dialogue.slice();dlgI=-1;nextLine()}
   else{meet=2;talkAgain()}
 }
 let lineTO=null;
@@ -635,7 +642,7 @@ function nextLine(){
   if(dlgI>=dlgLines.length){dlgI=-1;meet=2;
     if(midSaid)return;
     setTimeout(()=>{if(dlgI<0&&!ended&&!midSaid){bubble(author,'……',3000,'dots')}},700);
-    clearTimeout(chapTO);chapTO=setTimeout(()=>{if(dlgI<0&&!ended&&!midSaid&&chap<CONFIG.more.length&&musicDur-musicElapsed()>24){dlgLines=CONFIG.more[chap++];nextLine()}},16000);
+    clearTimeout(chapTO);chapTO=setTimeout(()=>{if(dlgI<0&&!ended&&!midSaid&&chap<CONFIG.more.length&&musicDur-musicElapsed()>40){dlgLines=CONFIG.more[chap++];nextLine()}},8000);
     return}
   const [who,txt]=dlgLines[dlgI];
   setTimeout(()=>{bubble(who==='p'?player:author,txt,0)},350);
@@ -646,7 +653,7 @@ async function ending(D){
   ended=true;
   await fadeTo(1,D*1000);
   stopMusic();fireOn=false;ents.forEach(clearBub);clearBub(player);clearBub(author);
-  stage.classList.add('hide');phase='end';document.body.style.background='';fsb.classList.remove('on');fsx.classList.remove('on');
+  stage.classList.add('hide');phase='end';layout();fsb.classList.remove('on');fsx.classList.remove('on');
   const ti=$('title');ti.classList.add('end');ti.querySelector('.n').textContent='Merry Christmas';ti.querySelector('.s').textContent='';ti.classList.remove('hide');
   await wait(900);
   await fadeTo(0,2600);
