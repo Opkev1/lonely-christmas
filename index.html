@@ -141,6 +141,10 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
 
 <style>
 #stage{background:#0d1126;touch-action:none}
+#fsb{position:fixed;left:50%;transform:translateX(-50%);display:none;align-items:center;gap:8px;z-index:30;background:#1b1b1b;color:#eef0f5;border:1px solid #4a4a4a;border-radius:999px;padding:10px 22px;font:inherit;font-size:16px;font-weight:600;cursor:pointer;min-height:44px}
+#fsb.on{display:flex}
+#fsx{position:fixed;left:10px;bottom:10px;display:none;z-index:30;width:40px;height:40px;border-radius:50%;background:#0008;color:#fff;border:0;font-size:18px;transform:rotate(90deg);cursor:pointer}
+#fsx.on{display:block}
 #game{width:100%;height:100%}
 #hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:calc(var(--u)*4) calc(var(--u)*10);font-size:max(14px,calc(var(--u)*7));background:linear-gradient(#000a,#0000);pointer-events:none}
 #hud b{font-weight:400;margin-right:.6em}
@@ -203,6 +207,13 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const portrait=$('portrait'),stage=$('stage'),room=$('room'),rg=room.getContext('2d'),gc=$('game'),g=gc.getContext('2d');
 let PW=360,PH=640,RH=320,SW=640,SH=360,LW=320,rot=false,U=2;
 const LH=240,OY=60;
+let fsRot=false;const fsb=document.createElement('button'),fsx=document.createElement('button');
+fsb.id='fsb';fsb.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="9" height="15" rx="2"/><path d="M15 4a6 6 0 0 1 6 6M19 9l2 1 1-2"/></svg>全屏观看';
+fsx.id='fsx';fsx.setAttribute('aria-label','退出全屏');fsx.textContent='✕';
+document.body.appendChild(fsb);document.body.appendChild(fsx);
+fsb.addEventListener('click',e=>{e.stopPropagation();fsRot=true;layout()});
+fsx.addEventListener('click',e=>{e.stopPropagation();fsRot=false;layout()});
+['pointerdown','touchstart'].forEach(t=>{fsb.addEventListener(t,e=>e.stopPropagation());fsx.addEventListener(t,e=>e.stopPropagation())});
 function layout(){
   const iw=innerWidth,ih=innerHeight;
   let w,h,tf='none';
@@ -213,9 +224,12 @@ function layout(){
   Object.assign(portrait.style,{width:w+'px',height:h+'px',transform:tf,fontSize:(w/24)+'px'});
   room.width=256;room.height=144;
   const rt=Math.round(h*0.2+w*144/256);$('rhint').style.top=(rt+Math.round(w*0.08))+'px';
-  rot=false;SW=iw;
-  if(ih>iw){LW=260;U=SW/LW;SH=Math.round(LH*U);tf='translate(0px,'+Math.round((ih-SH)*0.62)+'px)';document.body.style.background=phase==='street'?'linear-gradient(#03050d 0,#03050d 50%,#c4cce0 50%,#c4cce0 100%)':''}
-  else{document.body.style.background='';SH=ih;LW=Math.max(320,Math.min(600,Math.round(LH*SW/SH)));U=SH/LH;tf='none'}
+  const por=ih>iw;if(!por)fsRot=false;rot=por&&fsRot;
+  if(rot){SW=ih;SH=iw;tf='translate('+iw+'px,0) rotate(90deg)';LW=Math.max(320,Math.min(600,Math.round(LH*SW/SH)));U=SH/LH}
+  else if(por){SW=iw;LW=Math.max(320,Math.min(600,Math.round(LH*ih/iw)));U=SW/LW;SH=Math.round(LH*U);const top=Math.round((ih-SH)/2);tf='translate(0px,'+top+'px)';fsb.style.top=(top+SH+22)+'px'}
+  else{SW=iw;SH=ih;LW=Math.max(320,Math.min(600,Math.round(LH*SW/SH)));U=SH/LH;tf='none'}
+  document.body.style.background=(phase==='street'&&por)?'#1b1b1b':'';
+
   gc.width=LW;gc.height=LH;
   Object.assign(stage.style,{width:SW+'px',height:SH+'px',transform:tf});
   stage.style.setProperty('--u',U+'px');
@@ -622,7 +636,7 @@ async function ending(D){
   ended=true;
   await fadeTo(1,D*1000);
   stopMusic();fireOn=false;ents.forEach(clearBub);clearBub(player);clearBub(author);
-  stage.classList.add('hide');phase='end';document.body.style.background='';
+  stage.classList.add('hide');phase='end';document.body.style.background='';fsb.classList.remove('on');fsx.classList.remove('on');
   const ti=$('title');ti.classList.add('end');ti.querySelector('.n').textContent='Merry Christmas';ti.querySelector('.s').textContent='';ti.classList.remove('hide');
   await wait(900);
   await fadeTo(0,2600);
