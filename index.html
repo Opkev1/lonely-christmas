@@ -185,6 +185,7 @@ const CONFIG={
   muffleRoom:true,
   voiceText:'多想要向过去告别，当季节不停更迭，oh, 却永远少一点坚决，在这寂寞的季节。',
   /* p = 玩家（白发），a = 长椅上的人。第一次坐下播 dialogue，之后每次再坐回去播 more 里的下一段 */
+  /* p = 玩家（白发），a = 长椅上的人；['pause',毫秒] = 两人都不说话，长椅上的人头上显示……；['end'] = 结尾的…… */
   dialogue:[
     ['p','Why you here alone?'],
     ['a','All my friends went back to China.'],
@@ -199,13 +200,33 @@ const CONFIG={
     ['a','真好啊，要是和家人朋友在一起就更好了'],
     ['p','哎'],
     ['a','你在 USC 读书么'],
-    ['p','对的']
+    ['p','对的'],
+    ['pause',8000],
+    ['a','想家么'],
+    ['p','想'],
+    ['end']
   ],
-  more:[
-    [['a','想家么'],['p','想']]
+  /* 完整版即使加速到 60% 也来不及时，播这段简短版（同样等比例加速） */
+  short:[
+    ['p','Why you here alone?'],
+    ['a','All my friends went back to China.'],
+    ['p','Are you Chinese?'],
+    ['a','Yeah'],
+    ['p','今天真冷，去年洛杉矶都没有这么冷'],
+    ['a','是啊'],
+    ['a','你吃了么'],
+    ['p','还没，下午忙完睡着了'],
+    ['a','你听过这首歌么'],
+    ['p','听过，挺好听的'],
+    ['a','你在 USC 读书么'],
+    ['p','对的'],
+    ['a','想家么'],
+    ['p','想'],
+    ['end']
   ],
-  near:[],
-  late:[['p','Why you here alone?'],['a','All my friends went back to China.']],
+  minSpeed:0.6,          /* 最多加速到原来时长的 60%，再短就换简短版 */
+  /* 对话结束后离倒数还有 25 秒以上：长椅上的人说这句，然后玩家头上一直显示……，直到倒数前 5 秒 */
+  after:'没事的',
   midnight:[['a','圣诞快乐'],['p','圣诞快乐']]
 };
 const QUICK=location.hash==='#quick';
@@ -565,14 +586,14 @@ function placeDOM(){
 }
 
 function update(dt,t){
-  const p=musicProgress(),el=musicElapsed(),Rm=musicDur-el,toMid=Rm-8;
+  const p=musicProgress(),el=musicElapsed(),Rm=musicDur-el,toMid=Rm-(CD_AT-15);
   $('clock').textContent=toMid<=0?'00:00':'23:'+String(Math.max(0,59-Math.floor((toMid-0.001)/60))).padStart(2,'0');
   if(started&&!ended){
     const n=Math.ceil(toMid);
     if(n>=1&&n<=15&&n!==lastCd){lastCd=n;shout([String(n)],800)}
     if(toMid<=0&&!fireOn){fireOn=true;shout(['Merry Christmas!!','¡Feliz Navidad!','메리 크리스마스!','圣诞快乐！','Woooo!'],2800);
-      if(player.sit&&!midSaid){midSaid=true;clearTimeout(lineTO);clearTimeout(chapTO);clearBub(player);clearBub(author);dlgLines=CONFIG.midnight.slice();dlgI=-1;setTimeout(nextLine,900)}}
-    if(CONFIG.near.length&&player.sit&&dlgI<0&&!nearSaid&&!midSaid&&Rm<38&&Rm>26){nearSaid=true;clearTimeout(chapTO);dlgLines=CONFIG.near.slice();nextLine()}
+      if(player.sit&&!midSaid){midSaid=true;clearTimeout(lineTO);clearTimeout(chapTO);clearBub(player);clearBub(author);dlgLines=steps(CONFIG.midnight);dlgI=-1;holdDots=false;setTimeout(nextLine,900)}}
+    if(holdDots&&Rm<=TALK_END){holdDots=false;clearBub(player)}
     if(Rm<=5)ending(Math.max(0.5,Rm));
   }
   if(fireOn){fwT-=dt;if(fwT<=0){fwT=0.45+Math.random()*0.6;burst()}}
@@ -621,10 +642,6 @@ function react(e){
 }
 
 function standUp(){if(!player.sit||ended)return;clearTimeout(lineTO);dlgI=-1;clearBub(player);clearBub(author);player.sit=false;player.x=BX+26;player.base=156;meet=0;camT=null}
-function talkAgain(){if(meet===1||dlgI>=0||ended)return;
-  const R=musicDur-musicElapsed();
-  if(chap<CONFIG.more.length&&R>14){dlgLines=CONFIG.more[chap++];dlgI=-1;nextLine()}
-  else bubble(author,'……',1800,'dots');}
 let chap=0,midSaid=false,chapTO=null,nearSaid=false;
 async function startMeet(){
   meet=1;player.face=1;
@@ -632,24 +649,40 @@ async function startMeet(){
   player.sit=true;player.x=BX+24;
   camT=BX+18-LW/2;
   await wait(900);
-  const rem=musicDur-musicElapsed();
-  if(!found){found=true;dlgLines=rem<=26?CONFIG.late.slice():rem<50?CONFIG.dialogue.slice(0,4):CONFIG.dialogue.slice();dlgI=-1;nextLine()}
-  else{meet=2;talkAgain()}
+  found=true;
+  const avail=(musicDur-musicElapsed()-TALK_END)*1000;
+  dlgLines=avail>0?buildScript(avail):[];dlgI=-1;
+  if(dlgLines.length)nextLine();else{meet=2;bubble(author,'……',2500,'dots')}
 }
-let lineTO=null;
+let lineTO=null,holdDots=false;
+const CD_AT=23,TALK_END=CD_AT+5;   /* 歌曲剩余 23 秒开始倒数；对话要在剩余 28 秒前结束 */
+function lineMs(t){const wl=[...t].reduce((n,c)=>n+(c.charCodeAt(0)>0x2e80?1:0.4),0);return Math.min(Math.max(4200,t.length*420),Math.max(3000,Math.round(1600+wl*250)))}
+function steps(arr){return arr.map(x=>x[0]==='pause'?['pause','……',x[1]||8000]:x[0]==='end'?['end','……',3000]:[x[0],x[1],lineMs(x[1])])}
+function buildScript(avail){
+  const tot=a=>a.reduce((n,x)=>n+x[2],0);
+  const fit=a=>{const T=tot(a);if(T<=avail)return a;const k=avail/T;return k>=CONFIG.minSpeed?a.map(x=>[x[0],x[1],Math.round(x[2]*k)]):null};
+  let r=fit(steps(CONFIG.dialogue));if(r)return r;
+  const sh=steps(CONFIG.short);r=fit(sh);if(r)return r;
+  const s2=sh.slice();while(s2.length>6){s2.splice(4,1);r=fit(s2);if(r)return r}
+  return fit(sh.slice(0,2))||[];
+}
+function afterTalk(){
+  if(ended||midSaid)return;
+  if(musicDur-musicElapsed()-CD_AT>25){
+    const ms=lineMs(CONFIG.after);bubble(author,CONFIG.after,ms-300);
+    lineTO=setTimeout(()=>{if(ended||midSaid)return;if(musicDur-musicElapsed()>TALK_END){holdDots=true;bubble(player,'……',0,'dots')}},ms);
+  }
+}
 function nextLine(){
   if(ended)return;
   clearTimeout(lineTO);
   clearBub(player);clearBub(author);
   dlgI++;
-  if(dlgI>=dlgLines.length){dlgI=-1;meet=2;
-    if(midSaid)return;
-    setTimeout(()=>{if(dlgI<0&&!ended&&!midSaid){bubble(author,'……',3000,'dots')}},700);
-    clearTimeout(chapTO);chapTO=setTimeout(()=>{if(dlgI<0&&!ended&&!midSaid&&chap<CONFIG.more.length&&musicDur-musicElapsed()>40){dlgLines=CONFIG.more[chap++];nextLine()}},8000);
-    return}
-  const [who,txt]=dlgLines[dlgI];
-  setTimeout(()=>{bubble(who==='p'?player:author,txt,0)},350);
-  lineTO=setTimeout(nextLine,Math.max(4200,txt.length*420));
+  if(dlgI>=dlgLines.length){dlgI=-1;meet=2;afterTalk();return}
+  const [who,txt,ms]=dlgLines[dlgI];
+  const dots=who==='pause'||who==='end';
+  setTimeout(()=>{if(!ended)bubble(who==='p'?player:author,txt,0,dots?'dots':'')},dots?0:Math.min(350,ms*0.1));
+  lineTO=setTimeout(nextLine,ms);
 }
 
 async function ending(D){
