@@ -180,8 +180,8 @@ canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
 const CONFIG={
   musicUrl:'song.mp3',
   testPhone:false,
-  skipRoom:true,
-  seekBar:true,   /* 测试用：街上右下角显示快进/后退按钮；正式上线改回 false */   /* 测试用：true = 跳过房间，耳机定格后直接上街；正式上线改回 false */
+  skipRoom:false,
+  seekBar:false,   /* 测试用：街上右下角显示快进/后退按钮；正式上线改回 false */   /* 测试用：true = 跳过房间，耳机定格后直接上街；正式上线改回 false */
   muffleRoom:true,
   voiceText:'多想要向过去告别，当季节不停更迭，oh, 却永远少一点坚决，在这寂寞的季节。',
   /* p = 玩家（白发），a = 长椅上的人。第一次坐下播 dialogue，之后每次再坐回去播 more 里的下一段 */
@@ -191,7 +191,7 @@ const CONFIG={
     ['a','All my friends went back to China.'],
     ['p','Are you Chinese?'],
     ['a','Yeah'],
-    ['p','今天真冷，去年洛杉矶都没有这么冷'],
+    ['p','今年真冷，去年洛杉矶都没有这么冷'],
     ['a','是啊'],
     ['a','你吃了么'],
     ['p','还没，下午忙完睡着了'],
@@ -212,7 +212,7 @@ const CONFIG={
     ['a','All my friends went back to China.'],
     ['p','Are you Chinese?'],
     ['a','Yeah'],
-    ['p','今天真冷，去年洛杉矶都没有这么冷'],
+    ['p','今年真冷，去年洛杉矶都没有这么冷'],
     ['a','是啊'],
     ['a','你吃了么'],
     ['p','还没，下午忙完睡着了'],
@@ -430,7 +430,7 @@ group(468,['Make a wish.','What did you wish for?',"Can't tell you, it won't com
 group(530,['This year went by so fast.','Same spot next year?','Deal.'],[[-12,1,PAL(H.brn,C.blu,C.ylw)],[0,1,PAL(H.blk,C.red,'#f0f0f0','#2a2a40',C.grn)],[12,-1,PAL(H.org,C.grn,C.red)]],'glance',2);
 group(596,['Churros? My treat.','Careful, hot hot hot','¡Qué rico!'],[[-6,1,PAL(H.blk,C.ylw,C.blu)],[6,-1,PAL(H.brn,C.grn,'#ffffff')]],'lean',1);
 group(676,['Countdown at midnight!','How many minutes left?','Almost!','Where to after?'],[[-12,1,PAL(H.lt,C.org,C.grn)],[0,1,PAL(H.blk,C.blu,'#ffffff','#2a2a40',C.red)],[12,-1,PAL(H.brn,C.red,C.ylw)]],'glance',2);
-group(742,['冷死了冷死了','抱一下就不冷了'],[[-6,1,PAL(H.blk,C.pur,'#f0f0f0')],[6,-1,PAL(H.brn,C.org,C.blu,'#3a2a40',C.red)]],'lean',0);
+group(742,["It's freezing!",'Come here, I got you.'],[[-6,1,PAL(H.blk,C.pur,'#f0f0f0')],[6,-1,PAL(H.brn,C.org,C.blu,'#3a2a40',C.red)]],'lean',0);
 const girl=npc({x:176,face:-1,pal:PAL(H.brn,'#d8d0c0','#c8343c','#3a3040'),click:true,react:'phone',cups:true});
 const rider=npc({x:636,face:1,pal:PAL(H.blk,C.ylw,'#2a2a2a','#2a2a30','#e8b830'),click:true,react:'leave',scooter:true,base:150});
 const LONG=["....WWWWWWWW....","...WWWWWWWWWW...","..WWWWWWWWWWWW..","..WWWWWWWWWWWW..","..WWwWWWWWWwWW..","..WwSSSSSSSSwW..","..WSSSSSSSSSSW..","..WSSESSSSESSW..","..WSSESSSSESSW..","..WWSSSSSSSSWW..","..WWSSMMMMSSWW..","..WWWKKKKKKWWW..","..WWKKkKKKKKWW..","..WcKKKKKKKKCW..","..cCCCKKCCCCCC..",".cCCCCKKCCCCCCC.",".SCCCCCKCCCCCCS.","..cCCCCCCCCCCC..","..cCCCCCCCCCCC..","...PPPPPPPPPP...","...PPPP..PPPP...","...PPPP..PPPP...","...BBBB..BBBB...","..BBBBB..BBBBB.."];
@@ -443,7 +443,7 @@ for(let x=30;x<BX-26;x+=8+rnd()*12){const c=dk[Math.floor(rnd()*dk.length)],tp=t
 crowd.push({x,base:tp===KID?146:142+Math.floor(rnd()*4),face:rnd()<.5?1:-1,bob:rnd()*6,spr:mk(tp,pal)})}}
 let boy=null;
 const SHEAD=["....WWWWWWWW....","...WWWWWWWWWW...","..WWWWWWWWWWWW..","..WWWWWWWWWWWW..","..WWwWWWWWWwWW..","..WwSSSSSSSSwW..","..WSSSSSSSSSSW..","..WSSSSSSSSSSW..","..wSEESSSSEESw..","...SSSSSSSSSS...","...SSSSSSSSSS..."];
-const STR=Object.assign(PAL('#2b2330','#3c4a66','#c8b090','#26283a'),{L:'#8a93a8'});
+const STR=Object.assign(PAL('#2b2330','#3c4a66','#c8b090','#26283a'),{L:'#8a93a8',S:'#f3cfa6',s:'#d6ab80'});
 const lit=r=>r.replace(/S/g,'T').replace(/s/g,'t').replace(/E/g,'e');
 const SEATL=["..PPPPPPPPPPPP..",".PPPPPPPPPPPPPP.","..PPPP....PPPP..","...PPP....PPP...","...PPP....PPP...","..BBBB....BBBB.."];
 const seat=b=>b.slice(0,5).concat(SEATL);
@@ -586,12 +586,12 @@ function placeDOM(){
 }
 
 function update(dt,t){
-  const p=musicProgress(),el=musicElapsed(),Rm=musicDur-el,toMid=Rm-(CD_AT-15);
+  const p=musicProgress(),el=musicElapsed(),Rm=musicDur-el,toMid=Rm-(CD_AT-10);
   $('clock').textContent=toMid<=0?'00:00':'23:'+String(Math.max(0,59-Math.floor((toMid-0.001)/60))).padStart(2,'0');
   if(started&&!ended){
     const n=Math.ceil(toMid);
-    if(n>=1&&n<=15&&n!==lastCd){lastCd=n;shout([String(n)],800)}
-    if(toMid<=0&&!fireOn){fireOn=true;shout(['Merry Christmas!!','¡Feliz Navidad!','메리 크리스마스!','圣诞快乐！','Woooo!'],2800);
+    if(n>=1&&n<=10&&n!==lastCd){lastCd=n;shout([String(n)],800)}
+    if(toMid<=0&&!fireOn){fireOn=true;shout(['Merry Christmas!!','¡Feliz Navidad!','메리 크리스마스!','Happy holidays!','Woooo!'],2800);
       if(player.sit&&!midSaid){midSaid=true;clearTimeout(lineTO);clearTimeout(chapTO);clearBub(player);clearBub(author);dlgLines=steps(CONFIG.midnight);dlgI=-1;holdDots=false;setTimeout(nextLine,900)}}
     if(holdDots&&Rm<=TALK_END){holdDots=false;clearBub(player)}
     if(Rm<=5)ending(Math.max(0.5,Rm));
@@ -655,7 +655,7 @@ async function startMeet(){
   if(dlgLines.length)nextLine();else{meet=2;bubble(author,'……',2500,'dots')}
 }
 let lineTO=null,holdDots=false;
-const CD_AT=23,TALK_END=CD_AT+5;   /* 歌曲剩余 23 秒开始倒数；对话要在剩余 28 秒前结束 */
+const CD_AT=19,TALK_END=CD_AT+5;   /* 歌曲剩余 19 秒开始倒数 10…1，剩余 9 秒放烟花；对话要在剩余 24 秒前结束 */
 function lineMs(t){const wl=[...t].reduce((n,c)=>n+(c.charCodeAt(0)>0x2e80?1:0.4),0);return Math.min(Math.max(4200,t.length*420),Math.max(3000,Math.round(1600+wl*250)))}
 function steps(arr){return arr.map(x=>x[0]==='pause'?['pause','……',x[1]||8000]:x[0]==='end'?['end','……',3000]:[x[0],x[1],lineMs(x[1])])}
 function buildScript(avail){
